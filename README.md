@@ -71,6 +71,8 @@ Download the [Windows or Linux x64 distributions](https://github.com/MrMybal/CyC
 - **Windows 10/11 x64:** offline `.exe` installer or complete `-portable.zip`.
 - **Linux x64 (Ubuntu 24.04):** `.run` installer, local `.deb` package or complete `-portable.zip`. The `.deb` needs administrator rights to install; no publisher APT repository is added.
 
+The Windows setup proposes `%LOCALAPPDATA%/Programs/CyCodeIDE`; the Linux `.run` proposes `~/.local/opt/CyCodeIDE`. You can choose another folder with the required permissions. Existing installations keep their recorded location; see [installation locations and relocation](Docs/Updates.md#installation-location).
+
 Extract the complete portable archive before launching `CyCodeIDE.exe` (Windows) or `CyCodeIDE` (Linux). An OpenGL driver is required. Portable settings remain under `data/` in that copy. Files named `-portable-payload.zip` are updater inputs, not the user-facing portable distribution.
 
 Updates use the configured GitHub repository, HTTPS and SHA-256. **This release does not use a cryptographic publisher signature.** Never supply a GitHub token to the updater. Existing versions through 0.2.5 first migrate through the new offline installer or a separately extracted portable; see [updates and data preservation](Docs/Updates.md).

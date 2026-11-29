@@ -101,7 +101,9 @@ def gather(core, stage, app_version, build, output, mcp_bundle, tools_root, rele
     for guide in ['Manual.md', 'Manual.fr.md']:
         entries['app/Docs/'+guide]=entries['app/Docs/'+guide].replace(b'](../.CyDocBuild/README.md)', (']('+source_root+'/.CyDocBuild/README.md)').encode('utf-8')).replace(b'](../VERSION', b'](../../VERSION')
     for name in ['README.md','README.fr.md','VERSION.md','VERSION.fr.md']:
-        text=entries[name].decode('utf-8').replace('](Docs/Updates.md)','](app/Docs/Updates.md)')
+        text=entries[name].decode('utf-8')
+        for guide in ['Updates.md','Updates.fr.md']:
+            text=text.replace('](Docs/'+guide,'](app/Docs/'+guide)
         text=text.replace('](Docs/Releases/','](app/Docs/Releases/').replace('](Docs/Extraction.md)',']('+source_url+')')
         text=text.replace('Docs/AssistantMCP','app/Docs/AssistantMCP')
         text=text.replace('Docs/Manual','app/Docs/Manual')

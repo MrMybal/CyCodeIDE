@@ -5,7 +5,7 @@ description: Consultez les versions, téléchargez une mise à jour et choisisse
 section: Bien démarrer
 order: 290
 parent: overview
-sourceRevision: 7
+sourceRevision: 8
 ---
 
 ## Mises à jour gérées {#updates}
@@ -22,16 +22,33 @@ hors ligne/en cache sont indiqués.
 
 ## Première migration Windows {#windows-installation}
 
-L’updater publié en 0.2.5 ne lit pas le nouveau protocole. Obtenez le setup hors
-ligne vérifié de l’éditeur et choisissez un **dossier vide distinct**, par défaut
-`%LOCALAPPDATA%/Programs/CyCodeIDE-CyInstaller`. Gardez une sauvegarde indépendante
-complète de l’ancien `data/` et laissez les projets à leurs emplacements actuels.
-Setup laisse l’IDE fermé par défaut pour importer les préférences avant ouverture.
-L’outil facultatif `app/scripts/migrate_cyinstaller_state.py` affiche d’abord un plan ;
-la copie exige `--apply --confirm-apps-closed`, une nouvelle sauvegarde externe et
-aucun conflit cible. Il ne déplace pas la source et n’importe pas les anciens
-caches d’updater/bridge. Gardez l’ancienne copie et la sauvegarde jusqu’à validation
-des projets, sessions, profils MCP et historiques. Aucun ancien désinstalleur ne part automatiquement.
+L’updater publié en 0.2.5 ne lit pas le nouveau protocole. Obtenez le setup hors ligne
+vérifié. Sa destination normale est `%LOCALAPPDATA%/Programs/CyCodeIDE` ; choisissez
+un autre dossier si nécessaire avec les droits requis. Avant setup, sauvegardez
+l’ancienne configuration et les données hors du dossier programme, fermez ses
+processus et utilisez sa désinstallation/migration vérifiée pour libérer la cible.
+N’ajoutez pas de suffixe d’installeur et ne supprimez pas de fichiers non identifiés
+pour contourner un dossier occupé. Gardez les projets à leurs emplacements actuels.
+Setup laisse l’IDE fermé par défaut. Le script facultatif
+`app/scripts/migrate_cyinstaller_state.py` affiche un plan ; la copie exige
+`--apply --confirm-apps-closed`, une nouvelle sauvegarde indépendante et aucun
+conflit cible. Il ne déplace pas la source et n’importe pas l’ancien updater/bridge.
+
+## Installation gérée existante {#existing-installation}
+
+Changer le défaut ne déplace pas une installation enregistrée. Une copie déjà dans
+`CyCodeIDE-CyInstaller` conserve son chemin réel pendant réparation/mise à jour,
+avec ses données. Les paquets 0.2.6 corrigés réutilisent les exécutables 0.2.6 validés ;
+cette seule correction de paquetage ne crée pas de nouvelle version applicative.
+
+Pour changer d’emplacement, enregistrez le travail et fermez toutes les instances.
+Sauvegardez indépendamment les dossiers enregistrés de configuration/données et
+l’éventuel `data/` local. Utilisez le désinstalleur CyInstaller enregistré sans
+`--clean`, puis installez dans le dossier normal ou volontairement choisi, vide,
+avec les mêmes périmètre, identité et confiance. Les données externes gardent leurs
+emplacements. Examinez le plan de migration avant restauration des données locales
+compatibles. Ne renommez pas le dossier installé et ne réécrivez ni reçu ni registre.
+Les copies portables gardent leur déplacement pris en charge du dossier complet.
 
 ## Identité et données {#products}
 
@@ -41,6 +58,8 @@ Son dossier `_cyinstall` et son enregistrement font autorité ; copier un helper
 ne crée pas une installation gérée. Ne fabriquez jamais son reçu.
 Préférences : `%APPDATA%/Cyberalien/CyCodeIDE-CyInstaller/config` ; données assistant :
 `%LOCALAPPDATA%/Cyberalien/CyCodeIDE-CyInstaller/data`, avec cache/journaux séparés.
+Ces noms historiques de dossiers de données restent identiques pour la compatibilité ;
+ils ne désignent ni le dossier programme ni le nom de désinstallation.
 La compatibilité CLI du Core peut conserver un `data/` local déclaré séparément.
 Les dépôts de développement désactivent les recherches automatiques. Un reçu absent
 exige setup/réparation, sans retour vers l’ancien updater IDE.
@@ -49,7 +68,7 @@ exige setup/réparation, sans retour vers l’ancien updater IDE.
 
 Utilisez le `-portable.zip` complet, pas le `-portable-payload.zip`. Moteur et reçu portables sont générés par CyInstaller. Déplacez tout le dossier ; les préférences restent dans `data/settings`, les données d’assistant dans `data/`, et cette copie utilise toujours son propre moteur `_cyinstall/`. `profiles/` est également préservé.
 
-Les paquets Linux x64 ciblent Ubuntu 24.04 : `.run`, `.deb` local et portable complet. Aucun dépôt APT éditeur n’est ajouté. Le `.deb` conserve les données personnelles dans les emplacements XDG plutôt que dans le dossier installé.
+Les paquets Linux x64 ciblent Ubuntu 24.04 : `.run`, `.deb` local et portable complet. Le `.run` propose `~/.local/opt/CyCodeIDE` et permet une destination vide personnalisée. Le `.deb` conserve son emplacement géré par le paquet, `/opt/mrmybal.cycodeide`, et les données personnelles dans les dossiers XDG. Aucun dépôt APT éditeur n’est ajouté.
 
 ## Mode de vérification GitHub {#github-mode}
 

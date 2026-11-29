@@ -15,9 +15,12 @@ Application versions follow SemVer. The engine version remains independent.
 ### Changed
 - Explicit GitHub verification mode (HTTPS and SHA-256), without a signing key or a claim of cryptographic publisher signatures.
 - Portable receipts resolve relative to their own root; Linux Debian packages keep personal data in XDG directories.
-- New managed installations use a separate per-user folder and distinct configuration/data directories outside the payload.
+- New managed installations propose the CyCodeIDE folder under the existing per-user parent and retain custom destination selection; configuration/data directories stay outside the payload.
 - Discovery, downloads, verification and replacement are delegated to the installed CyInstaller engine.
+
+### Packaging correction
+- Reuse the validated 0.2.6 binaries; correct the default program folder to CyCodeIDE without changing application version, identity, trust or data paths. Existing installations remain at their recorded locations.
 
 ### Migration
 - Existing releases migrate manually through a verified offline setup, with an external backup and explicit copying of compatible state.
-- Keep the previous installation until the new application and its imported preferences have been verified.
+- Keep the independent data backup and the previous verified installer until the application and imported preferences have been checked.

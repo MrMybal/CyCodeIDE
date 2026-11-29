@@ -74,6 +74,8 @@ Téléchargez les [distributions Windows ou Linux x64](https://github.com/MrMyba
 - **Windows 10/11 x64** : installeur `.exe` hors ligne ou archive complète `-portable.zip`.
 - **Linux x64 (Ubuntu 24.04)** : installeur `.run`, paquet `.deb` local ou archive complète `-portable.zip`. Le `.deb` exige des droits administrateur à l’installation ; aucun dépôt APT éditeur n’est ajouté.
 
+Le setup Windows propose `%LOCALAPPDATA%/Programs/CyCodeIDE` ; le `.run` Linux propose `~/.local/opt/CyCodeIDE`. Vous pouvez choisir un autre dossier avec les droits nécessaires. Les installations existantes gardent leur emplacement enregistré : voir [emplacements et déplacement pris en charge](Docs/Updates.fr.md#emplacement-installation).
+
 Extrayez toute l’archive portable avant de lancer `CyCodeIDE.exe` (Windows) ou `CyCodeIDE` (Linux). Un pilote OpenGL est nécessaire. Les réglages portables restent sous `data/` dans cette copie. Les fichiers `-portable-payload.zip` servent à l’updater, pas à la distribution portable utilisateur.
 
 Les mises à jour utilisent le dépôt GitHub configuré, HTTPS et SHA-256. **Cette release n’utilise pas de signature cryptographique d’éditeur.** Aucun jeton GitHub n’est demandé par l’updater. Les versions jusqu’à 0.2.5 migrent d’abord par le nouvel installeur hors ligne ou une archive portable extraite séparément ; voir [mise à jour et conservation des données](Docs/Updates.fr.md).
