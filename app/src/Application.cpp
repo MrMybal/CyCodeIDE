@@ -46,6 +46,10 @@ static bool cppFile(const std::string &path) {
 }
 Application::Application(LaunchOptions options, SDL_Window *window)
     : root_(options.installation), window_(window), smoke_(options.smoke) {
+    installer_=std::move(options.installer);
+    updatedFrom_=std::move(options.updatedFrom);
+    configRoot_=installer_?installer_->configDirectory():root_/"data/settings";
+    dataRoot_=installer_?installer_->dataDirectory():root_/"data";
     disablePlugins_=options.disablePlugins;
     testHighlights_=options.testHighlights;
     try {
@@ -128,13 +132,8 @@ Application::~Application() {
         if(tab->paged && tab->paged->status().ready)tab->pagedPresentation=pagedSessionState(tab);
         tab->paged.reset();
     }
-    if(updateCancellation_) *updateCancellation_=true;
-    if(updateCheckFuture_.valid())updateCheckFuture_.wait();
-    if(updateDownloadFuture_.valid())updateDownloadFuture_.wait();
-    if(updateInspectFuture_.valid())updateInspectFuture_.wait();
-    if(updateHistoryFuture_.valid())updateHistoryFuture_.wait();
-    if(updateStorageFuture_.valid())updateStorageFuture_.wait();
-    if(updateStorageActionFuture_.valid())updateStorageActionFuture_.wait();
+    if(installerCancellation_) *installerCancellation_=true;
+    if(installerFuture_.valid())installerFuture_.wait();
     if (unrealAnalysisCancellation_) *unrealAnalysisCancellation_ = true;
     auto waitWithBuildStop = [&](std::future<Json> &future) {
         while (future.valid() && future.wait_for(std::chrono::milliseconds(20)) != std::future_status::ready) {
@@ -196,14 +195,15 @@ std::string Application::label(const char *text, const char *id) const {
 }
 void Application::loadSettings() {
     try {
-        std::ifstream in(root_ / "data/settings/ui-preferences.json");
+        std::ifstream in(configRoot_ / "ui-preferences.json");
         settings_ = Json::parse(in);
     } catch (...) {
         settings_ = Json::object();
     }
+    legacyUpdateCheckChoice_=settings_.contains("checkUpdatesAtStartup") && settings_["checkUpdatesAtStartup"].is_boolean();
     checkUpdatesAtStartup_=!settings_.contains("checkUpdatesAtStartup") || !settings_.at("checkUpdatesAtStartup").is_boolean() || settings_.at("checkUpdatesAtStartup").get<bool>();
     if(settings_.contains("skippedUpdate") && settings_.at("skippedUpdate").is_string())skippedUpdate_=settings_.at("skippedUpdate").get<std::string>();
-    try {if(!skippedUpdate_.empty())(void)updates::version(skippedUpdate_);}catch(...){skippedUpdate_.clear();}
+    installerPreferencesMigrated_=settings_.value("cyInstallerPreferencesMigrated",false);
     restoreWorkspaceSession_=settings_.value("restoreWorkspaceSession",true);
     minimap_=settings_.value("minimap",false);
     codeFontSize_=std::clamp(settings_.value("codeFontSize",12.f),8.f,32.f);
@@ -238,23 +238,23 @@ void Application::loadSettings() {
 void Application::saveSettings() {
     const auto buildLimit=desktopBuildTimeout(settings_);
     const auto automationSettings=settings_.value("automation",Json::object());
-    std::filesystem::create_directories(root_ / "data/settings");
+    std::filesystem::create_directories(configRoot_);
     // Another instance may have migrated other workspace layouts meanwhile.
     try {
         std::error_code sizeError;
-        const auto current=root_ / "data/settings/ui-preferences.json";
+        const auto current=configRoot_ / "ui-preferences.json";
         if(std::filesystem::file_size(current,sizeError)<=1024*1024 && !sizeError) {
             std::ifstream input(current);const auto saved=Json::parse(input);
             for(const auto &key:saved.value("riderLayouts",Json::array()))
                 if(key.is_string() && key.get_ref<const std::string &>().size()<=32 && riderLayouts_.size()<512)riderLayouts_.insert(key.get<std::string>());
         }
     } catch(const std::exception &) {}
-    settings_ = {{"schemaVersion", 3}, {"codeZoom",codeZoom_}, {"codeFontSize",codeFontSize_}, {"codeLineSpacing",codeLineSpacing_}, {"searchSideBySide",searchSideBySide_}, {"integratedTitleBar",integratedTitleBar_}, {"minimap",minimap_}, {"checkUpdatesAtStartup",checkUpdatesAtStartup_}, {"skippedUpdate",skippedUpdate_},      {"theme", theme_},   {"language", locale_},
+    settings_ = {{"schemaVersion", 3}, {"codeZoom",codeZoom_}, {"codeFontSize",codeFontSize_}, {"codeLineSpacing",codeLineSpacing_}, {"searchSideBySide",searchSideBySide_}, {"integratedTitleBar",integratedTitleBar_}, {"minimap",minimap_}, {"checkUpdatesAtStartup",checkUpdatesAtStartup_}, {"skippedUpdate",skippedUpdate_}, {"cyInstallerPreferencesMigrated",installerPreferencesMigrated_},      {"theme", theme_},   {"language", locale_},
                  {"textScale", textScale_}, {"clangd", clangd_}, {"workspace", pathUtf8(entry_)},
                  {"keymap", keymapProfile_}, {"keymapOverrides", keymapOverrides_}, {"buildTimeoutSeconds",buildLimit},{"restoreWorkspaceSession",restoreWorkspaceSession_},
                  {"reformatOnSave",reformatOnSave_}, {"formatOnType",formatOnType_}, {"riderLayouts",riderLayouts_},
                  {"projectHeaderHidden",projectHeaderHidden_},{"automation",automationSettings}};
-    auto destination = root_ / "data/settings/ui-preferences.json";
+    auto destination = configRoot_ / "ui-preferences.json";
     auto temporary = destination;
     temporary += "." + instance_ + ".tmp";
     {
@@ -378,8 +378,8 @@ Application::PreparedWorkspace Application::prepareWorkspace(const std::filesyst
     // MSBuild solutions. This phase touches no UI state, so it runs off the UI thread.
     PreparedWorkspace next;
     next.path = path;
-    next.engine = std::make_shared<Engine>(path, smoke_ || testSession_ ? std::filesystem::path{} : std::filesystem::absolute(root_ / "data/settings/language-servers"),
-        smoke_ || testSession_ ? std::filesystem::path{} : std::filesystem::absolute(root_ / "data/settings/snippets"));
+    next.engine = std::make_shared<Engine>(path, smoke_ || testSession_ ? std::filesystem::path{} : std::filesystem::absolute(configRoot_ / "language-servers"),
+        smoke_ || testSession_ ? std::filesystem::path{} : std::filesystem::absolute(configRoot_ / "snippets"));
     next.solution = next.engine->dispatch("workspace.describe").at("solution");
     next.unreal = next.engine->dispatch("unreal.inspect");
     const bool inspectMsbuild = !next.unreal.value("available",false) && (!std::filesystem::is_directory(path) || (!std::filesystem::exists(next.engine->workspace()/"CMakeLists.txt") && !std::filesystem::exists(next.engine->workspace()/"app/CMakeLists.txt")));
@@ -543,7 +543,7 @@ void Application::commitWorkspace(PreparedWorkspace next) {
             hash *= 1099511628211ULL;
         }
         layoutKey_ = std::to_string(hash);
-        auto directory = root_ / "data/settings/workspaces";
+        auto directory = configRoot_ / "workspaces";
         std::filesystem::create_directories(directory);
         ImGui::ClearIniSettings();
         beginWorkspaceSession(directory/(std::to_string(hash)+".ini"),key);
@@ -556,8 +556,8 @@ void Application::commitWorkspace(PreparedWorkspace next) {
     synchronizeExtensions();
     auto instance =
         instance_ + '-' + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
-    bridge_ = std::make_unique<Bridge>(*engine_, root_ / ("data/bridge/native-" + instance + ".json"));
-    coreDescriptor_ = root_ / ("data/bridge/core-" + instance + ".json");
+    bridge_ = std::make_unique<Bridge>(*engine_, dataRoot_ / ("bridge/native-" + instance + ".json"));
+    coreDescriptor_ = dataRoot_ / ("bridge/core-" + instance + ".json");
     automationError_.clear();
     startAssistant();
     buildSource_ = std::filesystem::exists(engine_->workspace() / "CMakeLists.txt")       ? "."
@@ -2604,7 +2604,7 @@ void Application::mcpPanel() {
         if(cyui::button(tr("Copy CLI configuration")))ImGui::SetClipboardText(mcpCliConfiguration().dump(2).c_str());
         ImGui::SameLine();if(cyui::button(tr("Save MCP configuration"))){
             AtomicFileOptions options;options.access=AtomicAccess::PrivateUser;options.publication=AtomicPublication::Replace;
-            writeFileAtomic(root_/"data/mcp-config.json",mcpConfiguration().dump(2),options);
+            writeFileAtomic(dataRoot_/"mcp-config.json",mcpConfiguration().dump(2),options);
         }
     }
     if(cyui::button(tr("Open assistant")))dockToolPanel("Assistant","assistant",ImGuiDir_Right);
@@ -2625,7 +2625,7 @@ void Application::optionsPanel() {
         saveSettings();
     ImGui::SameLine();
     if (cyui::button(tr("Save configuration"))) {
-        auto path = root_ / "data/settings/configuration.json";
+        auto path = configRoot_ / "configuration.json";
         saveSettings();
         std::ofstream out(path);
         out << settings_.dump(2);
@@ -2633,7 +2633,7 @@ void Application::optionsPanel() {
     ImGui::SameLine();
     if (cyui::button(tr("Load configuration"))) {
         try {
-            std::ifstream in(root_ / "data/settings/configuration.json");
+            std::ifstream in(configRoot_ / "configuration.json");
             auto value = Json::parse(in);
             cancelPropertyDrafts(optionsInspector_); ++optionsRevision_;
             theme_ = value.at("theme");
@@ -3095,7 +3095,7 @@ void Application::frame() {
     }
     if(quitRequested_ && (userSnippetsOpen_ || userSnippetsFuture_.valid())) {
         if(userSnippetsFuture_.valid()) {
-            quitRequested_=false;updateInstallRequested_=false;
+            quitRequested_=false;
             cyui::notify(tr("Wait for user snippet storage before closing."),cyui::Tone::info);
         }
         else if(userSnippetsDirty_) {quitRequested_=false;userSnippetsDiscard_="quit";}
@@ -3127,7 +3127,7 @@ void Application::frame() {
                 ImGui::SameLine();
                 if (cyui::button(tr("Cancel"))) {
                     quitRequested_ = false;
-                    updateInstallRequested_ = false;
+
                     ImGui::CloseCurrentPopup();
                 }
                 ImGui::EndPopup();

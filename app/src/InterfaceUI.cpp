@@ -340,7 +340,7 @@ void Application::setMinimap(bool value,bool persist) {
 
 void Application::updateCodePreferences() {
     const auto now=ImGui::GetTime();
-    const auto path=root_/"data/settings/ui-preferences.json";
+    const auto path=configRoot_/"ui-preferences.json";
     std::error_code errorCode;
     if(codePreferencesDirty_) {
         if(now-codePreferencesChanged_<.25)return;
@@ -499,7 +499,7 @@ std::vector<std::string> Application::backgroundTasks() const {
     if (buildFuture_.valid() || detectionFuture_.valid()) result.push_back("Detecting project tools...");
     if (debugFuture_.valid()) result.push_back("Debugger");
     if (navigationFuture_.valid()) result.push_back("Navigating to symbol...");
-    if (updateDownloadFuture_.valid()) result.push_back("Downloading update...");
+    if (installerFuture_.valid()) result.push_back("CyInstaller operation in progress...");
     const auto servers=languageState_.value("servers",Json::object());
     for (const auto &[key,server] : servers.items())
         if (server.value("running",false) && !server.value("ready",false)) result.push_back(server.value("name",key));

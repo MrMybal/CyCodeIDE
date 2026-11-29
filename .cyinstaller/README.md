@@ -1,0 +1,23 @@
+# CyCodeIDE release authoring
+
+The permanent ID is `mrmybal.cycodeide`; release repository `MrMybal/CyCodeIDE` remains public. CyInstaller 0.1.0 is pinned to `410d520f2f7298f61f8046b27d1e7ce0f338a37a`. `engine-assets.lock.json` records the official Windows/Linux engine archive SHA-256 values. Verify an archive before executing it, and keep both engine binaries with their provenance record.
+
+The active manifest explicitly selects `signing.mode: github`. It needs no key, `--key`, signing workflow or external verifier. Do not call a hash check a publisher signature. Never downgrade an existing Ed25519/root-authority installation through an ordinary update. Earlier public CyCodeIDE packages use a different updater and need the documented first migration.
+
+## Build and package locally
+
+Use the clean pinned Core, Reader, SDK and CyUI sources with `app/scripts/build.py`; ordinary compilation keeps `BUILD_TESTING=OFF`. `app/scripts/package_windows.py` remains the compatible entry point and now accepts verified Windows or Linux build metadata. It checks source/binary receipts, complete resources, local help, runtime tools and notices before writing a new payload folder.
+
+```text
+python app/scripts/package_windows.py --build <build> --output <NEW-output> --cyinstall <verified-engine>/cyinstall.exe --mcp-bundle <Windows-stdlib-bundle> --tools-root <locked-tools>
+```
+
+On Linux select `cyinstall`, the Linux build and Linux tools; no embedded Windows Python/CRT is copied. For later CyInstaller releases add `--previous <previous-update.json>`. Do not pass a legacy IDE updater manifest. The wrapper never publishes or installs by itself. The official engine creates setup, update payload, complete portable, portable payload, engine, application manifest, update.json and SHA256SUMS. Publish the whole coherent set. Merge multi-platform update metadata only with both complete platform records, preserving every platform hash and link.
+
+Linux `.run` and `.deb` come from the Linux engine. No publisher APT repository is configured. APT installs a verified local `.deb`; the application's local engine remains responsible for checks/downloads. Portable roots retain `data/settings`, `data`, `data/cache`, `data/logs` and `profiles`; only CyInstaller generates their receipts.
+
+## Release verification
+
+Use isolated destinations and data roots for installer/portable acceptance. Exercise the actual app's update action, normal save/close, relaunch argument, startup/confirm, corrupted payload refusal, two moved portable copies, independent installed copies and available rollback. Do not invent success from source/DOM checks. Native launches remain forbidden by default in AGENTS.md; the owner's explicit exception is scoped to the authorized release tests.
+
+Scan publishable source, pushed history and extracted distributions with Gitleaks. Keep reports, credentials, private state and build trees out of artifacts. Use the normal owner identity with GitHub noreply and no AI co-author. Actions stay disabled; inspect remote workflow states before push/tag/publication. Follow [user migration guidance](../Docs/Updates.md).

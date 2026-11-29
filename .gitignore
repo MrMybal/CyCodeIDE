@@ -31,9 +31,12 @@ __pycache__/
 *.cycode-save-*
 /extensions-managed/
 
-# Complete generated local help (sources and tools live in app/.CyDocBuild).
+# Complete generated local help (sources and tools live in .CyDocBuild).
 /app/help/
 /app/Documentation/
 
 /CyCodeIDE.exe
 /CyCodeIDE
+
+# Generated CyDoc reader; authoring and pins remain in .CyDocBuild.
+/Documentation/

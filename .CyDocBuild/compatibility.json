@@ -1,0 +1,4881 @@
+{
+  "pages": {
+    "en/analysis-progress": [
+      "scope",
+      "persistence",
+      "failures",
+      "measurement",
+      "validation",
+      "ide",
+      "limits"
+    ],
+    "en/api-analysis": [
+      "operations"
+    ],
+    "en/api-build": [
+      "operations"
+    ],
+    "en/api-changes": [
+      "operations"
+    ],
+    "en/api-debug": [
+      "operations"
+    ],
+    "en/api-documents": [
+      "operations"
+    ],
+    "en/api-events": [
+      "operations"
+    ],
+    "en/operation-analysis-checkpoints-analysis-checkpoints": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-analysis-inspect-analysis-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-analysis-prepare-analysis-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-analysis-results-analysis-results": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-analysis-status-analysis-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-cancel-build-cancel": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-configure-build-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-inspect-build-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-location-build-location": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-output-build-output": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-preset-plan-build-preset-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-preset-run-build-preset-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-presets-build-presets": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-run-build-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-build-status-build-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-changes-apply-changes-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-changes-history-prepare-changes-history-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-changes-history-status-changes-history-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-changes-preview-changes-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-changes-status-changes-status": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-changes-undo-changes-undo": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-adapters-debug-adapters": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-attach-debug-attach": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-breakpoints-debug-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-cancel-reload-debug-cancel-reload": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-configure-debug-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-continue-debug-continue": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-data-breakpoint-info-debug-data-breakpoint-info": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-data-breakpoints-debug-data-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-disassemble-debug-disassemble": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-evaluate-debug-evaluate": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-exception-breakpoints-debug-exception-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-exception-info-debug-exception-info": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-frame-debug-frame": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-function-breakpoints-debug-function-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-goto-target-debug-goto-target": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-goto-targets-debug-goto-targets": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-hot-reload-debug-hot-reload": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-instruction-breakpoints-debug-instruction-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-launch-debug-launch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-memory-debug-memory": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-next-debug-next": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-pause-debug-pause": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-profile-debug-profile": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-restart-frame-debug-restart-frame": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-restore-run-to-cursor-debug-restore-run-to-cursor": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-reverse-continue-debug-reverse-continue": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-run-debug-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-run-to-cursor-debug-run-to-cursor": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-set-expression-debug-set-expression": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-set-variable-debug-set-variable": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-source-debug-source": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-status-debug-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-step-back-debug-step-back": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-step-in-debug-step-in": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-step-in-targets-debug-step-in-targets": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-step-into-target-debug-step-into-target": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-step-out-debug-step-out": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-stop-debug-stop": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-thread-debug-thread": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-variables-debug-variables": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-debug-write-memory-debug-write-memory": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-checkpoint-paged-documents-checkpoint-paged": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-close-documents-close": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-close-paged-documents-close-paged": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-create-documents-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-create-untitled-documents-create-untitled": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-list-documents-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-paged-checkpoints-documents-paged-checkpoints": [
+      "signature",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-prepare-byte-edit-documents-prepare-byte-edit": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-preview-paged-checkpoint-documents-preview-paged-checkpoint": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-read-documents-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-read-lines-documents-read-lines": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-read-page-documents-read-page": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-reload-documents-reload": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-replace-documents-replace": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-restore-paged-checkpoint-documents-restore-paged-checkpoint": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-save-as-documents-save-as": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-save-documents-save": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-save-paged-as-documents-save-paged-as": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-documents-save-paged-documents-save-paged": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-events-read-events-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-index-outline-index-outline": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-index-prepare-index-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-index-read-index-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-index-status-index-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-index-symbols-index-symbols": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-code-action-prepare-language-code-action-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-code-actions-language-code-actions": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-complete-language-complete": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-completion-prepare-language-completion-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-completion-resolve-language-completion-resolve": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-configure-language-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-declaration-language-declaration": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-definition-language-definition": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-document-highlights-language-document-highlights": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-document-symbols-language-document-symbols": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-format-language-format": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-hierarchy-expand-language-hierarchy-expand": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-hierarchy-prepare-language-hierarchy-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-hierarchy-status-language-hierarchy-status": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-highlight-language-highlight": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-hover-language-hover": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-implementation-language-implementation": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-preferences-forget-language-preferences-forget": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-preferences-language-preferences": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-references-language-references": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-rename-language-rename": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-signature-language-signature": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-status-language-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-symbol-resolve-language-symbol-resolve": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-symbols-language-symbols": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-language-type-definition-language-type-definition": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-build-msbuild-build": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-clean-msbuild-clean": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-evaluate-msbuild-evaluate": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-inspect-msbuild-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-prepare-msbuild-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-rebuild-msbuild-rebuild": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-restore-msbuild-restore": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-msbuild-tools-msbuild-tools": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-packages-clean-packages-clean": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-packages-inspect-packages-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-packages-install-packages-install": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-packages-list-packages-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-packages-remove-packages-remove": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-packages-rollback-packages-rollback": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-plugins-configure-plugins-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-plugins-invoke-plugins-invoke": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-plugins-list-plugins-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-plugins-project-plugins-project": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-build-project-build": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-cancel-project-cancel": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-configure-project-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-debug-target-project-debug-target": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-inspect-project-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-install-project-install": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-launch-project-launch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-output-project-output": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-script-project-script": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-status-project-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-project-test-project-test": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-recovery-discard-recovery-discard": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-recovery-flush-recovery-flush": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-recovery-list-recovery-list": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-recovery-preview-recovery-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-recovery-restore-recovery-restore": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-recovery-status-recovery-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-resources-apply-resources-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-resources-children-resources-children": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-resources-events-resources-events": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-resources-preview-resources-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-resources-trash-resources-trash": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-resources-undo-resources-undo": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-search-text-search-text": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-service-status-service-status": [
+      "signature",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-snippets-complete-snippets-complete": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-snippets-user-draft-snippets-user-draft": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-snippets-user-read-snippets-user-read": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-snippets-user-save-snippets-user-save": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-sources-read-sources-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-templates-create-templates-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-templates-list-templates-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-templates-preview-templates-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-clear-terminal-clear": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-close-terminal-close": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-create-terminal-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-key-terminal-key": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-list-terminal-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-read-terminal-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-resize-terminal-resize": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-terminal-write-terminal-write": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-tests-cancel-tests-cancel": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-tests-discover-tests-discover": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-tests-run-tests-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-toolchains-detect-toolchains-detect": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-artifacts-unreal-artifacts": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-automation-plan-unreal-automation-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-automation-run-unreal-automation-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-build-unreal-build": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-database-unreal-database": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-generate-unreal-generate": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-inspect-unreal-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-launch-profile-unreal-launch-profile": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-unreal-prepare-unreal-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-apply-hunks-vcs-apply-hunks": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-blame-vcs-blame": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-branch-create-vcs-branch-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-branch-delete-vcs-branch-delete": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-branch-rename-vcs-branch-rename": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-branch-switch-vcs-branch-switch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-checkout-apply-vcs-checkout-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-checkout-plan-vcs-checkout-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-checkout-undo-vcs-checkout-undo": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-commit-vcs-commit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-configure-vcs-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-conflict-apply-vcs-conflict-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-conflict-inspect-vcs-conflict-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-conflict-list-vcs-conflict-list": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-conflict-plan-vcs-conflict-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-conflicts-vcs-conflicts": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-context-vcs-context": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-diff-vcs-diff": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-fetch-vcs-fetch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-history-vcs-history": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-hunks-vcs-hunks": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-init-vcs-init": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-inspect-vcs-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-log-vcs-log": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-merge-commit-vcs-merge-commit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-merge-plan-vcs-merge-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-merge-quit-vcs-merge-quit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-merge-state-vcs-merge-state": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-merge-vcs-merge": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-provider-action-vcs-provider-action": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-providers-vcs-providers": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-pull-vcs-pull": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-push-vcs-push": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-remote-add-vcs-remote-add": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-remote-remove-vcs-remote-remove": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-remote-set-vcs-remote-set": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-replay-apply-vcs-replay-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-replay-plan-vcs-replay-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-replay-state-vcs-replay-state": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-repositories-vcs-repositories": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-resolve-vcs-resolve": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-show-vcs-show": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-stage-vcs-stage": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-stash-apply-vcs-stash-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-stash-drop-vcs-stash-drop": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-stash-pop-vcs-stash-pop": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-stash-save-vcs-stash-save": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-status-vcs-status": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-add-plan-vcs-submodule-add-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-add-vcs-submodule-add": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-deinit-plan-vcs-submodule-deinit-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-deinit-vcs-submodule-deinit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-init-vcs-submodule-init": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-settings-plan-vcs-submodule-settings-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-settings-vcs-submodule-settings": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-sync-vcs-submodule-sync": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodule-update-vcs-submodule-update": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-submodules-vcs-submodules": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-unstage-vcs-unstage": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-add-vcs-worktree-add": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-lock-vcs-worktree-lock": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-move-vcs-worktree-move": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-plan-vcs-worktree-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-remove-vcs-worktree-remove": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-repair-vcs-worktree-repair": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktree-unlock-vcs-worktree-unlock": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-vcs-worktrees-vcs-worktrees": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-workspace-counterparts-workspace-counterparts": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-workspace-describe-workspace-describe": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-workspace-files-workspace-files": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-workspace-include-workspace-include": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/operation-workspace-poll-workspace-poll": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "en/api-index": [
+      "operations"
+    ],
+    "en/api-language": [
+      "operations"
+    ],
+    "en/api-links": [
+      "contract",
+      "transactions"
+    ],
+    "en/api-msbuild": [
+      "operations"
+    ],
+    "en/api-packages": [
+      "operations"
+    ],
+    "en/api-plugins": [
+      "operations"
+    ],
+    "en/api-project": [
+      "operations"
+    ],
+    "en/api-recovery": [
+      "operations"
+    ],
+    "en/api-resources": [
+      "operations"
+    ],
+    "en/api-search": [
+      "operations"
+    ],
+    "en/api-service": [
+      "operations"
+    ],
+    "en/api-snippets": [
+      "operations"
+    ],
+    "en/api-sources": [
+      "operations"
+    ],
+    "en/api-templates": [
+      "operations"
+    ],
+    "en/api-terminal": [
+      "operations"
+    ],
+    "en/api-tests": [
+      "operations"
+    ],
+    "en/api-toolchains": [
+      "operations"
+    ],
+    "en/api-unreal": [
+      "operations"
+    ],
+    "en/api-vcs": [
+      "operations"
+    ],
+    "en/api-workspace": [
+      "operations"
+    ],
+    "en/build": [
+      "configure",
+      "toolchains",
+      "output"
+    ],
+    "en/core-agents": [
+      "connect",
+      "configuration",
+      "methods",
+      "index",
+      "jobs",
+      "analysis",
+      "refactor",
+      "errors",
+      "history"
+    ],
+    "en/core-installation": [
+      "distribution",
+      "history",
+      "connect",
+      "versioned-installation",
+      "updates",
+      "package"
+    ],
+    "en/core-manager": [
+      "dependencies",
+      "mcp-profile",
+      "agents",
+      "updates",
+      "validation",
+      "references",
+      "access-profiles"
+    ],
+    "en/core-quality": [
+      "atomic",
+      "msbuild",
+      "inspections",
+      "refactoring",
+      "benchmarks",
+      "validation",
+      "ide",
+      "limits"
+    ],
+    "en/custom-vcs": [
+      "provider",
+      "routing"
+    ],
+    "en/debug-breakpoints": [
+      "data",
+      "instructions"
+    ],
+    "en/debug-execution": [
+      "stepping",
+      "step-targets",
+      "destinations"
+    ],
+    "en/debug-inspection": [
+      "inspect",
+      "changes",
+      "exception-bindings"
+    ],
+    "en/debugging": [
+      "launch",
+      "inspection"
+    ],
+    "en/diagnostics": [
+      "problems",
+      "output"
+    ],
+    "en/dotnet": [
+      "solution",
+      "services"
+    ],
+    "en/editing": [
+      "documents",
+      "encoding",
+      "layout"
+    ],
+    "en/git-conflicts": [
+      "resolve",
+      "replay"
+    ],
+    "en/git-workspaces": [
+      "repositories",
+      "worktrees",
+      "submodules"
+    ],
+    "en/git": [
+      "changes",
+      "branches"
+    ],
+    "en/images": [
+      "preview",
+      "formats"
+    ],
+    "en/java": [
+      "jvm",
+      "debug"
+    ],
+    "en/languages": [
+      "syntax",
+      "services",
+      "verse"
+    ],
+    "en/large-projects": [
+      "storage",
+      "agents",
+      "recovery",
+      "analysis",
+      "transactions",
+      "history",
+      "validation"
+    ],
+    "en/licences": [
+      "licence",
+      "libraries"
+    ],
+    "en/limits": [
+      "limits",
+      "translations",
+      "reader"
+    ],
+    "en/mcp": [
+      "connection",
+      "operations",
+      "headless"
+    ],
+    "en/native-automation": [
+      "connect",
+      "operations",
+      "access-profiles",
+      "public-discovery",
+      "results",
+      "build"
+    ],
+    "en/native-core": [
+      "current-status",
+      "paged-text",
+      "ownership",
+      "build",
+      "contract",
+      "validation",
+      "large-projects",
+      "antivirus",
+      "limits"
+    ],
+    "en/navigation": [
+      "symbols",
+      "problems",
+      "header-source",
+      "open-include",
+      "related-results"
+    ],
+    "en/other-providers": [
+      "svn",
+      "hg",
+      "diversion"
+    ],
+    "en/overview": [
+      "getting-started",
+      "platforms",
+      "licensing",
+      "task-guides"
+    ],
+    "en/perforce": [
+      "setup",
+      "files"
+    ],
+    "en/plugin-api": [
+      "contract",
+      "snippet-catalogues",
+      "user-snippets",
+      "capture-snippet",
+      "contributions"
+    ],
+    "en/plugin-packages": [
+      "install",
+      "versions"
+    ],
+    "en/plugins": [
+      "extensions",
+      "snippet-catalogues",
+      "development"
+    ],
+    "en/project-tasks": [
+      "tasks",
+      "output",
+      "cancel"
+    ],
+    "en/project-templates": [
+      "create",
+      "destinations",
+      "plugins"
+    ],
+    "en/projects": [
+      "projects",
+      "unreal",
+      "example"
+    ],
+    "en/providers": [
+      "external"
+    ],
+    "en/quickstart": [
+      "first-work",
+      "close"
+    ],
+    "en/reader": [
+      "open",
+      "navigate",
+      "media"
+    ],
+    "en/recovery": [
+      "recover"
+    ],
+    "en/refactoring": [
+      "completion",
+      "snippet-catalogue",
+      "snippet-selection",
+      "user-snippets",
+      "capture-snippet",
+      "plugin-snippets",
+      "snippet-variables",
+      "snippet-transforms",
+      "rename"
+    ],
+    "en/rust": [
+      "cargo"
+    ],
+    "en/search": [
+      "find",
+      "results"
+    ],
+    "en/settings": [
+      "appearance",
+      "windows"
+    ],
+    "en/shaders": [
+      "compile"
+    ],
+    "en/shortcuts": [
+      "shortcuts",
+      "profiles"
+    ],
+    "en/symbols": [
+      "structure",
+      "references",
+      "hierarchy"
+    ],
+    "en/terminal": [
+      "terminal"
+    ],
+    "en/testing": [
+      "tests",
+      "other"
+    ],
+    "en/tour": [
+      "interface",
+      "help-flow"
+    ],
+    "en/unreal": [
+      "engine",
+      "generated",
+      "code-snippets",
+      "launch"
+    ],
+    "en/update-recovery": [
+      "recover",
+      "restore"
+    ],
+    "en/update-storage": [
+      "downloads",
+      "storage",
+      "history"
+    ],
+    "en/updates": [
+      "updates",
+      "windows-installation",
+      "products"
+    ],
+    "en/version-control": [
+      "providers"
+    ],
+    "en/web": [
+      "web",
+      "npm"
+    ],
+    "en/workspace-files": [
+      "files",
+      "preview",
+      "trash",
+      "monitoring"
+    ],
+    "fr/analysis-progress": [
+      "scope",
+      "persistence",
+      "failures",
+      "measurement",
+      "validation",
+      "ide",
+      "limits"
+    ],
+    "fr/api-analysis": [
+      "operations"
+    ],
+    "fr/api-build": [
+      "operations"
+    ],
+    "fr/api-changes": [
+      "operations"
+    ],
+    "fr/api-debug": [
+      "operations"
+    ],
+    "fr/api-documents": [
+      "operations"
+    ],
+    "fr/api-events": [
+      "operations"
+    ],
+    "fr/operation-analysis-checkpoints-analysis-checkpoints": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-analysis-inspect-analysis-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-analysis-prepare-analysis-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-analysis-results-analysis-results": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-analysis-status-analysis-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-cancel-build-cancel": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-configure-build-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-inspect-build-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-location-build-location": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-output-build-output": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-preset-plan-build-preset-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-preset-run-build-preset-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-presets-build-presets": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-run-build-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-build-status-build-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-changes-apply-changes-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-changes-history-prepare-changes-history-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-changes-history-status-changes-history-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-changes-preview-changes-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-changes-status-changes-status": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-changes-undo-changes-undo": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-adapters-debug-adapters": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-attach-debug-attach": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-breakpoints-debug-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-cancel-reload-debug-cancel-reload": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-configure-debug-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-continue-debug-continue": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-data-breakpoint-info-debug-data-breakpoint-info": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-data-breakpoints-debug-data-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-disassemble-debug-disassemble": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-evaluate-debug-evaluate": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-exception-breakpoints-debug-exception-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-exception-info-debug-exception-info": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-frame-debug-frame": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-function-breakpoints-debug-function-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-goto-target-debug-goto-target": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-goto-targets-debug-goto-targets": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-hot-reload-debug-hot-reload": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-instruction-breakpoints-debug-instruction-breakpoints": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-launch-debug-launch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-memory-debug-memory": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-next-debug-next": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-pause-debug-pause": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-profile-debug-profile": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-restart-frame-debug-restart-frame": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-restore-run-to-cursor-debug-restore-run-to-cursor": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-reverse-continue-debug-reverse-continue": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-run-debug-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-run-to-cursor-debug-run-to-cursor": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-set-expression-debug-set-expression": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-set-variable-debug-set-variable": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-source-debug-source": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-status-debug-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-step-back-debug-step-back": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-step-in-debug-step-in": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-step-in-targets-debug-step-in-targets": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-step-into-target-debug-step-into-target": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-step-out-debug-step-out": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-stop-debug-stop": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-thread-debug-thread": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-variables-debug-variables": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-debug-write-memory-debug-write-memory": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-checkpoint-paged-documents-checkpoint-paged": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-close-documents-close": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-close-paged-documents-close-paged": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-create-documents-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-create-untitled-documents-create-untitled": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-list-documents-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-paged-checkpoints-documents-paged-checkpoints": [
+      "signature",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-prepare-byte-edit-documents-prepare-byte-edit": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-preview-paged-checkpoint-documents-preview-paged-checkpoint": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-read-documents-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-read-lines-documents-read-lines": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-read-page-documents-read-page": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-reload-documents-reload": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-replace-documents-replace": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-restore-paged-checkpoint-documents-restore-paged-checkpoint": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-save-as-documents-save-as": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-save-documents-save": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-save-paged-as-documents-save-paged-as": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-documents-save-paged-documents-save-paged": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-events-read-events-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-index-outline-index-outline": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-index-prepare-index-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-index-read-index-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-index-status-index-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-index-symbols-index-symbols": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-code-action-prepare-language-code-action-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-code-actions-language-code-actions": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-complete-language-complete": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-completion-prepare-language-completion-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-completion-resolve-language-completion-resolve": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-configure-language-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-declaration-language-declaration": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-definition-language-definition": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-document-highlights-language-document-highlights": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-document-symbols-language-document-symbols": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-format-language-format": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-hierarchy-expand-language-hierarchy-expand": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-hierarchy-prepare-language-hierarchy-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-hierarchy-status-language-hierarchy-status": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-highlight-language-highlight": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-hover-language-hover": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-implementation-language-implementation": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-preferences-forget-language-preferences-forget": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-preferences-language-preferences": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-references-language-references": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-rename-language-rename": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-signature-language-signature": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-status-language-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-symbol-resolve-language-symbol-resolve": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-symbols-language-symbols": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-language-type-definition-language-type-definition": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-build-msbuild-build": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-clean-msbuild-clean": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-evaluate-msbuild-evaluate": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-inspect-msbuild-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-prepare-msbuild-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-rebuild-msbuild-rebuild": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-restore-msbuild-restore": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-msbuild-tools-msbuild-tools": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-packages-clean-packages-clean": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-packages-inspect-packages-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-packages-install-packages-install": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-packages-list-packages-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-packages-remove-packages-remove": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-packages-rollback-packages-rollback": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-plugins-configure-plugins-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-plugins-invoke-plugins-invoke": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-plugins-list-plugins-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-plugins-project-plugins-project": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-build-project-build": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-cancel-project-cancel": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-configure-project-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-debug-target-project-debug-target": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-inspect-project-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-install-project-install": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-launch-project-launch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-output-project-output": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-script-project-script": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-status-project-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-project-test-project-test": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-recovery-discard-recovery-discard": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-recovery-flush-recovery-flush": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-recovery-list-recovery-list": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-recovery-preview-recovery-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-recovery-restore-recovery-restore": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-recovery-status-recovery-status": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-resources-apply-resources-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-resources-children-resources-children": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-resources-events-resources-events": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-resources-preview-resources-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-resources-trash-resources-trash": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-resources-undo-resources-undo": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-search-text-search-text": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-service-status-service-status": [
+      "signature",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-snippets-complete-snippets-complete": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-snippets-user-draft-snippets-user-draft": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-snippets-user-read-snippets-user-read": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-snippets-user-save-snippets-user-save": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-sources-read-sources-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-templates-create-templates-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-templates-list-templates-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-templates-preview-templates-preview": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-clear-terminal-clear": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-close-terminal-close": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-create-terminal-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-key-terminal-key": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-list-terminal-list": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-read-terminal-read": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-resize-terminal-resize": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-terminal-write-terminal-write": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-tests-cancel-tests-cancel": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-tests-discover-tests-discover": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-tests-run-tests-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-toolchains-detect-toolchains-detect": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-artifacts-unreal-artifacts": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-automation-plan-unreal-automation-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-automation-run-unreal-automation-run": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-build-unreal-build": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-database-unreal-database": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-generate-unreal-generate": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-inspect-unreal-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-launch-profile-unreal-launch-profile": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-unreal-prepare-unreal-prepare": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-apply-hunks-vcs-apply-hunks": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-blame-vcs-blame": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-branch-create-vcs-branch-create": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-branch-delete-vcs-branch-delete": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-branch-rename-vcs-branch-rename": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-branch-switch-vcs-branch-switch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-checkout-apply-vcs-checkout-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-checkout-plan-vcs-checkout-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-checkout-undo-vcs-checkout-undo": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-commit-vcs-commit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-configure-vcs-configure": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-conflict-apply-vcs-conflict-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-conflict-inspect-vcs-conflict-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-conflict-list-vcs-conflict-list": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-conflict-plan-vcs-conflict-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-conflicts-vcs-conflicts": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-context-vcs-context": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-diff-vcs-diff": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-fetch-vcs-fetch": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-history-vcs-history": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-hunks-vcs-hunks": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-init-vcs-init": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-inspect-vcs-inspect": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-log-vcs-log": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-merge-commit-vcs-merge-commit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-merge-plan-vcs-merge-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-merge-quit-vcs-merge-quit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-merge-state-vcs-merge-state": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-merge-vcs-merge": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-provider-action-vcs-provider-action": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-providers-vcs-providers": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-pull-vcs-pull": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-push-vcs-push": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-remote-add-vcs-remote-add": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-remote-remove-vcs-remote-remove": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-remote-set-vcs-remote-set": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-replay-apply-vcs-replay-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-replay-plan-vcs-replay-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-replay-state-vcs-replay-state": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-repositories-vcs-repositories": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-resolve-vcs-resolve": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-show-vcs-show": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-stage-vcs-stage": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-stash-apply-vcs-stash-apply": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-stash-drop-vcs-stash-drop": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-stash-pop-vcs-stash-pop": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-stash-save-vcs-stash-save": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-status-vcs-status": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-add-plan-vcs-submodule-add-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-add-vcs-submodule-add": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-deinit-plan-vcs-submodule-deinit-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-deinit-vcs-submodule-deinit": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-init-vcs-submodule-init": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-settings-plan-vcs-submodule-settings-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-settings-vcs-submodule-settings": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-sync-vcs-submodule-sync": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodule-update-vcs-submodule-update": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-submodules-vcs-submodules": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-unstage-vcs-unstage": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-add-vcs-worktree-add": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-lock-vcs-worktree-lock": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-move-vcs-worktree-move": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-plan-vcs-worktree-plan": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-remove-vcs-worktree-remove": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-repair-vcs-worktree-repair": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktree-unlock-vcs-worktree-unlock": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-vcs-worktrees-vcs-worktrees": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-workspace-counterparts-workspace-counterparts": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-workspace-describe-workspace-describe": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-workspace-files-workspace-files": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-workspace-include-workspace-include": [
+      "signature",
+      "parameters",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/operation-workspace-poll-workspace-poll": [
+      "signature",
+      "returns",
+      "references",
+      "input-schema",
+      "result-schema"
+    ],
+    "fr/api-index": [
+      "operations"
+    ],
+    "fr/api-language": [
+      "operations"
+    ],
+    "fr/api-links": [
+      "contract",
+      "transactions"
+    ],
+    "fr/api-msbuild": [
+      "operations"
+    ],
+    "fr/api-packages": [
+      "operations"
+    ],
+    "fr/api-plugins": [
+      "operations"
+    ],
+    "fr/api-project": [
+      "operations"
+    ],
+    "fr/api-recovery": [
+      "operations"
+    ],
+    "fr/api-resources": [
+      "operations"
+    ],
+    "fr/api-search": [
+      "operations"
+    ],
+    "fr/api-service": [
+      "operations"
+    ],
+    "fr/api-snippets": [
+      "operations"
+    ],
+    "fr/api-sources": [
+      "operations"
+    ],
+    "fr/api-templates": [
+      "operations"
+    ],
+    "fr/api-terminal": [
+      "operations"
+    ],
+    "fr/api-tests": [
+      "operations"
+    ],
+    "fr/api-toolchains": [
+      "operations"
+    ],
+    "fr/api-unreal": [
+      "operations"
+    ],
+    "fr/api-vcs": [
+      "operations"
+    ],
+    "fr/api-workspace": [
+      "operations"
+    ],
+    "fr/build": [
+      "configure",
+      "toolchains",
+      "output"
+    ],
+    "fr/core-agents": [
+      "connect",
+      "configuration",
+      "methods",
+      "index",
+      "jobs",
+      "analysis",
+      "refactor",
+      "errors",
+      "history"
+    ],
+    "fr/core-installation": [
+      "distribution",
+      "history",
+      "connect",
+      "versioned-installation",
+      "updates",
+      "package"
+    ],
+    "fr/core-manager": [
+      "dependencies",
+      "mcp-profile",
+      "agents",
+      "updates",
+      "validation",
+      "references",
+      "access-profiles"
+    ],
+    "fr/core-quality": [
+      "atomic",
+      "msbuild",
+      "inspections",
+      "refactoring",
+      "benchmarks",
+      "validation",
+      "ide",
+      "limits"
+    ],
+    "fr/custom-vcs": [
+      "provider",
+      "routing"
+    ],
+    "fr/debug-breakpoints": [
+      "data",
+      "instructions"
+    ],
+    "fr/debug-execution": [
+      "stepping",
+      "step-targets",
+      "destinations"
+    ],
+    "fr/debug-inspection": [
+      "inspect",
+      "changes",
+      "exception-bindings"
+    ],
+    "fr/debugging": [
+      "launch",
+      "inspection"
+    ],
+    "fr/diagnostics": [
+      "problems",
+      "output"
+    ],
+    "fr/dotnet": [
+      "solution",
+      "services"
+    ],
+    "fr/editing": [
+      "documents",
+      "encoding",
+      "layout"
+    ],
+    "fr/git-conflicts": [
+      "resolve",
+      "replay"
+    ],
+    "fr/git-workspaces": [
+      "repositories",
+      "worktrees",
+      "submodules"
+    ],
+    "fr/git": [
+      "changes",
+      "branches"
+    ],
+    "fr/images": [
+      "preview",
+      "formats"
+    ],
+    "fr/java": [
+      "jvm",
+      "debug"
+    ],
+    "fr/languages": [
+      "syntax",
+      "services",
+      "verse"
+    ],
+    "fr/large-projects": [
+      "storage",
+      "agents",
+      "recovery",
+      "analysis",
+      "transactions",
+      "history",
+      "validation"
+    ],
+    "fr/licences": [
+      "licence",
+      "libraries"
+    ],
+    "fr/limits": [
+      "limits",
+      "translations",
+      "reader"
+    ],
+    "fr/mcp": [
+      "connection",
+      "operations",
+      "headless"
+    ],
+    "fr/native-automation": [
+      "connect",
+      "operations",
+      "access-profiles",
+      "public-discovery",
+      "results",
+      "build"
+    ],
+    "fr/native-core": [
+      "current-status",
+      "paged-text",
+      "ownership",
+      "build",
+      "contract",
+      "validation",
+      "large-projects",
+      "antivirus",
+      "limits"
+    ],
+    "fr/navigation": [
+      "symbols",
+      "problems",
+      "header-source",
+      "open-include",
+      "related-results"
+    ],
+    "fr/other-providers": [
+      "svn",
+      "hg",
+      "diversion"
+    ],
+    "fr/overview": [
+      "getting-started",
+      "platforms",
+      "licensing",
+      "task-guides"
+    ],
+    "fr/perforce": [
+      "setup",
+      "files"
+    ],
+    "fr/plugin-api": [
+      "contract",
+      "snippet-catalogues",
+      "user-snippets",
+      "capture-snippet",
+      "contributions"
+    ],
+    "fr/plugin-packages": [
+      "install",
+      "versions"
+    ],
+    "fr/plugins": [
+      "extensions",
+      "snippet-catalogues",
+      "development"
+    ],
+    "fr/project-tasks": [
+      "tasks",
+      "output",
+      "cancel"
+    ],
+    "fr/project-templates": [
+      "create",
+      "destinations",
+      "plugins"
+    ],
+    "fr/projects": [
+      "projects",
+      "unreal",
+      "example"
+    ],
+    "fr/providers": [
+      "external"
+    ],
+    "fr/quickstart": [
+      "first-work",
+      "close"
+    ],
+    "fr/reader": [
+      "open",
+      "navigate",
+      "media"
+    ],
+    "fr/recovery": [
+      "recover"
+    ],
+    "fr/refactoring": [
+      "completion",
+      "snippet-catalogue",
+      "snippet-selection",
+      "user-snippets",
+      "capture-snippet",
+      "plugin-snippets",
+      "snippet-variables",
+      "snippet-transforms",
+      "rename"
+    ],
+    "fr/rust": [
+      "cargo"
+    ],
+    "fr/search": [
+      "find",
+      "results"
+    ],
+    "fr/settings": [
+      "appearance",
+      "windows"
+    ],
+    "fr/shaders": [
+      "compile"
+    ],
+    "fr/shortcuts": [
+      "shortcuts",
+      "profiles"
+    ],
+    "fr/symbols": [
+      "structure",
+      "references",
+      "hierarchy"
+    ],
+    "fr/terminal": [
+      "terminal"
+    ],
+    "fr/testing": [
+      "tests",
+      "other"
+    ],
+    "fr/tour": [
+      "interface",
+      "help-flow"
+    ],
+    "fr/unreal": [
+      "engine",
+      "generated",
+      "code-snippets",
+      "launch"
+    ],
+    "fr/update-recovery": [
+      "recover",
+      "restore"
+    ],
+    "fr/update-storage": [
+      "downloads",
+      "storage",
+      "history"
+    ],
+    "fr/updates": [
+      "updates",
+      "windows-installation",
+      "products"
+    ],
+    "fr/version-control": [
+      "providers"
+    ],
+    "fr/web": [
+      "web",
+      "npm"
+    ],
+    "fr/workspace-files": [
+      "files",
+      "preview",
+      "trash",
+      "monitoring"
+    ]
+  },
+  "aliases": {
+    "getting-started": "quickstart#first-work",
+    "keyboard-shortcuts": "shortcuts#shortcuts",
+    "plugin-guide": "plugins#extensions",
+    "sdk": "mcp#connection",
+    "reference-app-docs-advanceddebugging": "debug-inspection#inspect",
+    "reference-app-docs-architecture": "native-core#ownership",
+    "reference-app-docs-branding": "overview#getting-started",
+    "reference-app-docs-build": "build#configure",
+    "reference-app-docs-buildcancellation": "project-tasks#cancel",
+    "reference-app-docs-capabilitycoverage": "limits#limits",
+    "reference-app-docs-cargobuilds": "project-tasks#tasks",
+    "reference-app-docs-changeannotations": "refactoring#rename",
+    "reference-app-docs-cmakepresetactions": "build#configure",
+    "reference-app-docs-commands": "shortcuts#shortcuts",
+    "reference-app-docs-compilerlocations": "diagnostics#output",
+    "reference-app-docs-csharp": "dotnet#solution",
+    "reference-app-docs-customversioncontrol": "custom-vcs#provider",
+    "reference-app-docs-cyui-migration": "overview#getting-started",
+    "reference-app-docs-databreakpoints": "debug-breakpoints#data",
+    "reference-app-docs-debugexecution": "debug-execution#stepping",
+    "reference-app-docs-debugvalueediting": "debug-inspection#changes",
+    "reference-app-docs-developmentworkflows": "limits#limits",
+    "reference-app-docs-diagnosticnavigation": "diagnostics#problems",
+    "reference-app-docs-diversion": "providers#external",
+    "reference-app-docs-documentation": "overview#getting-started",
+    "reference-app-docs-editordiagnostics": "diagnostics#problems",
+    "reference-app-docs-events": "api-events#operations",
+    "reference-app-docs-execution": "debugging#launch",
+    "reference-app-docs-gitconflicts": "git-conflicts#resolve",
+    "reference-app-docs-gitmergeworkflow": "git#branches",
+    "reference-app-docs-gitreplay": "git-conflicts#replay",
+    "reference-app-docs-gitsubmodules": "git-workspaces#submodules",
+    "reference-app-docs-gitworkingfiles": "git#changes",
+    "reference-app-docs-gitworktrees": "git-workspaces#worktrees",
+    "reference-app-docs-gototargets": "debug-execution#destinations",
+    "reference-app-docs-hierarchies": "symbols#hierarchy",
+    "reference-app-docs-images": "images#preview",
+    "reference-app-docs-instructionbreakpoints": "debug-breakpoints#instructions",
+    "reference-app-docs-javadebugging": "debugging#launch",
+    "reference-app-docs-jvmbuilds": "project-tasks#tasks",
+    "reference-app-docs-languagepreferences": "languages#services",
+    "reference-app-docs-languages": "languages#syntax",
+    "reference-app-docs-livebuildoutput": "diagnostics#output",
+    "reference-app-docs-mcp": "mcp#connection",
+    "reference-app-docs-mercurial": "providers#external",
+    "reference-app-docs-msbuild": "build#configure",
+    "reference-app-docs-occurrences": "symbols#references",
+    "reference-app-docs-perforce": "perforce#setup",
+    "reference-app-docs-plugindebuggers": "plugin-api#contributions",
+    "reference-app-docs-pluginpackages": "plugin-packages#install",
+    "reference-app-docs-plugins": "plugin-api#contributions",
+    "reference-app-docs-projectformats": "projects#projects",
+    "reference-app-docs-projecttaskoutput": "project-tasks#output",
+    "reference-app-docs-projecttasks": "project-tasks#tasks",
+    "reference-app-docs-projecttemplates": "project-templates#create",
+    "reference-app-docs-recovery": "recovery#recover",
+    "reference-app-docs-releases-v0-2-1": "overview#getting-started",
+    "reference-app-docs-resources": "workspace-files#files",
+    "reference-app-docs-roadmap": "limits#limits",
+    "reference-app-docs-runtocursor": "debug-execution#destinations",
+    "reference-app-docs-rustanalysis": "languages#services",
+    "reference-app-docs-rusttoolchains": "rust#cargo",
+    "reference-app-docs-semantic": "refactoring#rename",
+    "reference-app-docs-semantictokenupdates": "languages#services",
+    "reference-app-docs-shaderbuilds": "shaders#compile",
+    "reference-app-docs-sourcenavigation": "symbols#references",
+    "reference-app-docs-stepintargets": "debug-execution#step-targets",
+    "reference-app-docs-subversion": "providers#external",
+    "reference-app-docs-symbolnavigation": "symbols#structure",
+    "reference-app-docs-testing": "limits#limits",
+    "reference-app-docs-unreal": "unreal#engine",
+    "reference-app-docs-unrealartifacts": "unreal#launch",
+    "reference-app-docs-unrealautomation": "unreal#launch",
+    "reference-app-docs-unreallaunch": "unreal#launch",
+    "reference-app-docs-untitleddocuments": "editing#documents",
+    "reference-app-docs-updatedownloads": "update-storage#downloads",
+    "reference-app-docs-updatehistory": "update-storage#history",
+    "reference-app-docs-updateinstallation": "updates#updates",
+    "reference-app-docs-updaterecovery": "update-recovery#recover",
+    "reference-app-docs-updates": "updates#updates",
+    "reference-app-docs-updatestorage": "update-storage#storage",
+    "reference-app-docs-validation": "limits#limits",
+    "reference-app-docs-versioncontrol": "version-control#providers",
+    "reference-app-docs-workspace": "workspace-files#monitoring",
+    "reference-app-docs-workspacesessions": "settings#windows",
+    "reference-app-examples-hello-cmakelists-txt": "build#configure",
+    "reference-app-licenses-cyui-txt": "overview#getting-started",
+    "reference-app-licenses-monocypher-txt": "overview#getting-started",
+    "reference-app-licenses-tinyxml2-txt": "overview#getting-started",
+    "reference-app-readme": "overview#getting-started",
+    "reference-app-third-party-notices": "overview#getting-started",
+    "reference-copyright": "overview#getting-started",
+    "reference-license": "licences#licence",
+    "reference-readme": "overview#getting-started",
+    "reference": "overview#getting-started",
+    "help-routing": "overview#getting-started",
+    "source-api-sources-applicationhelp-h": "overview#getting-started",
+    "source-api-sources-commands-cpp": "shortcuts#shortcuts",
+    "source-api-sources-commands-h": "shortcuts#shortcuts",
+    "source-api-sources-pluginapi-h": "plugin-api#contract",
+    "source-api-sources-projecttemplate-h": "overview#getting-started",
+    "source-api-sources-contracts-py": "api-links#contract",
+    "source-api-sources-diversion-cpp": "providers#external",
+    "source-api-sources-main-cpp": "overview#getting-started",
+    "translation-report": "overview#getting-started",
+    "reference-app-docs-completionvariables": "refactoring#snippet-transforms",
+    "reference-app-docs-cppcounterparts": "navigation#header-source",
+    "reference-app-docs-cppincludes": "navigation#open-include",
+    "reference-app-docs-releases-v0.2.1": "updates#updates",
+    "reference-app-docs-releases-v0.2.2": "updates#updates",
+    "reference-app-docs-snippetcapture": "refactoring#capture-snippet",
+    "reference-app-docs-snippetcatalogue": "refactoring#snippet-catalogue",
+    "reference-app-docs-toolchainreliability": "build#toolchains",
+    "reference-app-docs-usersnippets": "refactoring#user-snippets",
+    "reference-app-docs-finalization": "overview#getting-started",
+    "reference-app-docs-releases-v023": "updates#windows-installation",
+    "reference-app-docs-coreextraction": "native-core#ownership",
+    "reference-app-docs-agents": "core-agents#connect",
+    "reference-app-docs-windowssecurity": "native-core#antivirus",
+    "reference-app-docs-coreinstallation": "core-installation#distribution",
+    "reference-app-docs-coremanager": "core-manager#agents",
+    "reference-app-docs-corequality": "core-quality#validation",
+    "reference-app-docs-analysisprogress": "analysis-progress#validation",
+    "reference-app-docs-largeprojects": "large-projects#storage",
+    "reference-app-docs-nativeautomation": "native-automation#connect"
+  },
+  "media": {
+    "en/tour": [
+      "interface-image",
+      "interface-gallery"
+    ],
+    "fr/tour": [
+      "interface-image",
+      "interface-gallery"
+    ]
+  }
+}

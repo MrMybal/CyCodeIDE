@@ -41,7 +41,7 @@ corresponding runtime package, as detailed below.
 | Eclipse JDT LS | EPL-2.0 and included component terms | https://github.com/eclipse-jdtls/eclipse.jdt.ls |
 | SDL3 | zlib | https://github.com/libsdl-org/SDL |
 | nlohmann/json | MIT | https://github.com/nlohmann/json |
-| CyMCPSDK 0.7.2 | MIT | https://github.com/MrMybal/CyMCPSDK ; exact source revision supplied by the Core lock; native Core/Platform/Http/MCP/AI/ChatUI modules |
+| CyMCPSDK 0.7.5 | MIT | https://github.com/MrMybal/CyMCPSDK ; exact source revision supplied by the Core lock; native Core/Platform/Http/MCP/AI/ChatUI modules |
 | ripgrep | MIT / Unlicense | https://github.com/BurntSushi/ripgrep |
 | libvterm | MIT | https://www.leonerd.org.uk/code/libvterm/ |
 | CodeLLDB | MIT | https://github.com/vadimcn/codelldb |
@@ -71,7 +71,7 @@ CyUI's repository is currently private; its GitHub license link requires reposit
 access. The MIT license is also included locally so reading it does not require
 GitHub access. CyUI retains its MIT license within the GPL-licensed application.
 
-The Windows 0.2.0 archive contains the IDE/CLI, documentation, notices and the
+Historical distribution: the Windows 0.2.0 archive contained the IDE/CLI, documentation, notices and the
 locked ripgrep executable under tools/, with its three upstream notices. It does
 not redistribute the development runtime, private SDK/Python environment, language
 servers, debug adapters, fonts or dependency source trees. The Microsoft Visual
@@ -121,9 +121,10 @@ development/runtime prerequisites and are not added to the application ZIP.
 
 
 Local help uses [CyDoc](https://github.com/MrMybal/CyDoc), MIT, pinned by
-`app/.CyDocBuild/cydoc.lock.json`. The exported help includes its MIT notice
+`.CyDocBuild/cydoc.lock.json`. The exported help includes its MIT notice
 and the Marked, PrismJS and esbuild notices in `Documentation/DocData/licenses/`.
-Only image/gallery runtime modules are distributed; no Three.js runtime is included.
+CyDoc 0.2.0 is built from the exact locked sources. Only image/gallery/graph
+runtime modules are distributed; no Three.js runtime is included.
 
 
 ## Microsoft Visual C++ runtime
@@ -148,14 +149,23 @@ does not redistribute Microsoft's Windows Segoe fonts. CyUI itself is unchanged.
 
 ## Native automation and legacy-job compatibility
 
-CyMCPSDK 0.7.2 is MIT, revision e562c731a146d599e3404718ea8414bb5b96b66d.
+CyMCPSDK 0.7.5 is MIT, revision 35d2d4fd85982d3d0ba278594e85fa37f325b4f2.
 The original SDK license is retained in app/licenses/CyMCPSDK.txt. The SDK's
 cpp-httplib and PicoSHA2 notices are retained alongside the JSON and CyUI notices.
+HTTP clients use libcurl; its curl license is retained in app/licenses/curl.txt.
+The reviewed Windows build uses static libcurl with system TLS/cryptography;
+other redistributed TLS/dependency configurations require their own notices.
 Core's separate notices describe its canonical native services and job adapter.
 
-The optional compatibility runtime is the official CPython embedded distribution,
+On Windows, the optional compatibility runtime is the official CPython embedded distribution,
 checksum-pinned in the selected Core's app/manager-runtime.lock.json. Its complete
 LICENSE.txt ships under tools/python. It contains the standard library only and
 is used for explicit conversion of legacy job databases and existing Python CLI
 compatibility commands. No CyToolsCore, Python MCP server, site-packages or SDK
-wheels are distributed. New CLI, MCP and chat calls are native.
+wheels are distributed. Linux compatibility commands use an installed Python 3 interpreter. New CLI, MCP and chat calls are native.
+
+## CyInstaller
+
+Managed installation and update process integration targets CyInstaller 0.1.0
+`410d520f2f7298f61f8046b27d1e7ce0f338a37a` (MIT; app/licenses/CyInstaller.txt).
+Its separately built engine owns release verification, transactions and rollback.

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(CyCodeIDE VERSION 0.2.5 LANGUAGES C CXX)
+project(CyCodeIDE VERSION 0.2.6 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -19,14 +19,15 @@ set(CYCODE_BUILD_CLI ON CACHE BOOL "Native service for the IDE" FORCE)
 set(CYCODE_BUILD_UPDATES ON CACHE BOOL "Installation services" FORCE)
 set(CYCODE_BUILD_PROVIDERS ON CACHE BOOL "Bundled native providers" FORCE)
 set(CYCODE_BUILD_GUI OFF CACHE BOOL "GUI is owned by this repository" FORCE)
-# The update service is compiled once for THIS consumer, never the legacy stream.
+# Core CLI installation leases retain their existing consumer identity.
+# The IDE update interface delegates exclusively to CyInstaller.
 if(NOT EXISTS "${CYCODE_CORE_ROOT}/cmake/CyCodeUpdates.cmake")
   message(FATAL_ERROR "The pinned Core must support immutable consumer update identities")
 endif()
 set(CYCODE_UPDATES_PRODUCT CyCodeIDE)
 set(CYCODE_UPDATES_REPOSITORY MrMybal/CyCodeIDE)
 set(CYCODE_UPDATES_VERSION "${PROJECT_VERSION}")
-option(CYCODE_IDE_ENABLE_UPDATES "Check the CyCodeIDE release stream; replacement needs a verified package" ON)
+option(CYCODE_IDE_ENABLE_UPDATES "Use installed CyInstaller; development checkouts never auto-update" ON)
 # Configure the SDK once; Core consumes these same native targets.
 set(CYCODE_BUILD_AUTOMATION ON CACHE BOOL "Shared native automation" FORCE)
 set(CYCODE_CYMCP_SOURCE "" CACHE PATH "Clean CyMCPSDK source matching Core")
@@ -144,8 +145,10 @@ endif()
   target_sources(cycode_ui PRIVATE src/LanguageSettingsUI.cpp)
   target_sources(cycode_ui PRIVATE src/AnalysisUI.cpp src/PagedUI.cpp src/EnginePagedBackend.cpp src/NativeHistoryUI.cpp)
   target_sources(cycode_ui PRIVATE src/DiagnosticAnnotations.cpp src/DiagnosticsUI.cpp src/EditorTextMap.cpp src/EditorOccurrences.cpp src/OccurrencesUI.cpp)
-  target_sources(cycode_ui PRIVATE src/UiFonts.cpp src/Branding.cpp src/UpdatesUI.cpp src/UpdateStorageUI.cpp src/UpdateHistoryUI.cpp)
-  target_link_libraries(cycode_ui PRIVATE cycode_updates)
+  target_sources(cycode_ui PRIVATE src/UiFonts.cpp src/Branding.cpp src/UpdatesUI.cpp src/CyInstallerClient.cpp)
+  # SDK/CLI NativeOwner still consumes Core installation leases. This is not
+  # an IDE updater fallback; no former helper or update view is built.
+  target_link_libraries(cycode_ui PRIVATE CyCode::Process cycode_updates)
   if(CYCODE_IDE_ENABLE_UPDATES)
     target_compile_definitions(cycode_ui PUBLIC CYCODE_IDE_ENABLE_UPDATES=1)
   endif()
@@ -160,12 +163,13 @@ endif()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
     add_custom_target(CyCode_documentation
       COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/scripts/verify_ui_help.py" --core "${CYCODE_CORE_ROOT}"
-      COMMAND "${Python3_EXECUTABLE}" "${CYCODE_CORE_ROOT}/app/.CyDocBuild/build.py"
-        --ide-root "${CYCODE_ROOT}" --output "${CMAKE_BINARY_DIR}/Documentation" --output "$<TARGET_FILE_DIR:CyCode>/app/Documentation"
+      COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build_documentation.py"
+        --core "${CYCODE_CORE_ROOT}" --build-dir "${CMAKE_BINARY_DIR}/documentation-source"
+        --output "${CMAKE_BINARY_DIR}/Documentation" --output "$<TARGET_FILE_DIR:CyCode>/app/Documentation"
       WORKING_DIRECTORY "${CYCODE_CORE_ROOT}"
       COMMENT "Compiling the offline CyDoc manual" VERBATIM)
     add_dependencies(cycode_ui CyCode_documentation)
-    target_include_directories(cycode_ui PRIVATE "${CYCODE_CORE_ROOT}/app/.CyDocBuild/node_modules/cydoc/examples/integrations")
+    target_include_directories(cycode_ui PRIVATE "${CYCODE_ROOT}/.CyDocBuild/node_modules/cydoc/examples/integrations")
     target_compile_definitions(cycode_ui PRIVATE CYCODE_LOCAL_HELP)
     if(WIN32)
       target_link_libraries(cycode_ui PRIVATE shlwapi)
@@ -220,36 +224,42 @@ endif()
 if(WIN32)
   configure_file(resources/Version.rc.in "${CMAKE_CURRENT_BINARY_DIR}/CyCodeVersion.rc" @ONLY)
   target_sources(CyCode PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/CyCodeVersion.rc")
-  # Native dialogs are a presentation adapter; transactions remain Core-owned.
-  add_executable(CyCodeIDEUpdater WIN32 src/updater_main.cpp src/UpdaterRecoveryUI.cpp)
-  configure_file(resources/UpdaterVersion.rc.in "${CMAKE_CURRENT_BINARY_DIR}/CyCodeIDEUpdaterVersion.rc" @ONLY)
-  configure_file(resources/UpdaterManifest.rc.in "${CMAKE_CURRENT_BINARY_DIR}/CyCodeIDEUpdaterManifest.rc" @ONLY)
-  set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/CyCodeIDEUpdaterManifest.rc" PROPERTIES
-    OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/Updater.manifest")
-  target_sources(CyCodeIDEUpdater PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/CyCodeIDEUpdaterVersion.rc"
-    "${CMAKE_CURRENT_BINARY_DIR}/CyCodeIDEUpdaterManifest.rc")
-  if(MSVC)
-    target_link_options(CyCodeIDEUpdater PRIVATE /MANIFEST:NO)
-  endif()
-  target_compile_definitions(CyCodeIDEUpdater PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
-  target_link_libraries(CyCodeIDEUpdater PRIVATE cycode_updates CyCode::Process shell32 comctl32 Threads::Threads)
-  add_dependencies(CyCode CyCodeIDEUpdater)
-  file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/ide-distribution-$<CONFIG>.json" CONTENT
-    "{\n  \"product\": \"CyCodeIDE\",\n  \"repository\": \"MrMybal/CyCodeIDE\",\n  \"version\": \"${PROJECT_VERSION}\",\n  \"configuration\": \"$<CONFIG>\",\n  \"platform\": \"windows-x64\",\n  \"updates\": \"${CYCODE_IDE_ENABLE_UPDATES}\",\n  \"coreRoot\": \"${CYCODE_CORE_ROOT}\",\n  \"executable\": \"$<TARGET_FILE:CyCode>\",\n  \"helper\": \"$<TARGET_FILE:CyCodeIDEUpdater>\"\n}\n")
+  # The former helper sources remain in Git for migration review. New IDE
+  # distributions use only the installed CyInstaller engine and its signed receipt.
   configure_file(resources/Icons.rc.in "${CMAKE_CURRENT_BINARY_DIR}/CyCodeIcons.rc" @ONLY)
   target_sources(CyCode PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/CyCodeIcons.rc")
 endif()
-set(_cycode_update_stage_args)
 if(WIN32)
-  set(_cycode_update_stage_args --update-build-info "${CMAKE_BINARY_DIR}/ide-distribution-$<CONFIG>.json")
+  set(_cycode_distribution_platform "windows-x64")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+  set(_cycode_distribution_platform "linux-x64")
+else()
+  set(_cycode_distribution_platform "unsupported")
+endif()
+  file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/ide-distribution-$<CONFIG>.json" CONTENT
+    "{\n  \"schemaVersion\": 2,\n  \"product\": \"CyCodeIDE\",\n  \"repository\": \"MrMybal/CyCodeIDE\",\n  \"appId\": \"mrmybal.cycodeide\",\n  \"updateBackend\": \"CyInstaller\",\n  \"version\": \"${PROJECT_VERSION}\",\n  \"configuration\": \"$<CONFIG>\",\n  \"platform\": \"${_cycode_distribution_platform}\",\n  \"updates\": \"${CYCODE_IDE_ENABLE_UPDATES}\",\n  \"coreRoot\": \"${CYCODE_CORE_ROOT}\",\n  \"executable\": \"$<TARGET_FILE:CyCode>\"\n}\n")
+set(_cycode_update_stage_args --update-build-info "${CMAKE_BINARY_DIR}/ide-distribution-$<CONFIG>.json")
+set(_cycode_cli_target cycode_cli)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  # Compile the canonical legacy entry point unchanged; only SDK state selection
+  # belongs to this host. Preserve native WORKSPACE/METHOD and stdio commands.
+  add_library(cycodeide_core_cli OBJECT "${CYCODE_CORE_ROOT}/app/src/cli.cpp")
+  target_compile_definitions(cycodeide_core_cli PRIVATE main=cycodeideCoreCliMain CYCODE_HAS_AUTOMATION=1)
+  target_link_libraries(cycodeide_core_cli PRIVATE CyCode::Core CyCode::Automation cycode_updates)
+  add_executable(cycodeide_cli src/cli_main.cpp src/CyInstallerClient.cpp $<TARGET_OBJECTS:cycodeide_core_cli>)
+  target_include_directories(cycodeide_cli PRIVATE include)
+  target_compile_definitions(cycodeide_cli PRIVATE CYCODE_IDE_VERSION="${PROJECT_VERSION}")
+  target_link_libraries(cycodeide_cli PRIVATE CyCode::Core CyCode::Automation cycode_updates)
+  set_target_properties(cycodeide_cli PROPERTIES OUTPUT_NAME cycode_cli)
+  set(_cycode_cli_target cycodeide_cli)
 endif()
 # Metadata/SDK facade are generated from the same Core; never fork contracts.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 add_custom_command(TARGET CyCode POST_BUILD
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/stage_runtime.py"
     --core "${CYCODE_CORE_ROOT}" --ide "${CYCODE_ROOT}" --destination "$<TARGET_FILE_DIR:CyCode>"
-    --cli "$<TARGET_FILE:cycode_cli>" --host-executable "$<TARGET_FILE_NAME:CyCode>"
+    --cli "$<TARGET_FILE:${_cycode_cli_target}>" --host-executable "$<TARGET_FILE_NAME:CyCode>"
     --sdk-source "${CYCODE_CYMCP_SOURCE}" --cyui-source "${CYUI_DIR}" ${_cycode_update_stage_args}
   VERBATIM)
-add_dependencies(CyCode cycode_cli)
+add_dependencies(CyCode ${_cycode_cli_target})
 set_target_properties(CyCode PROPERTIES OUTPUT_NAME CyCodeIDE)

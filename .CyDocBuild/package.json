@@ -1,0 +1,15 @@
+{
+  "name": "cycodeide-documentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python -B build.py",
+    "check": "python -B build.py"
+  },
+  "dependencies": {
+    "cydoc": "file:internal/cydoc-0.2.0.tgz"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

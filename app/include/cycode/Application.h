@@ -1,10 +1,7 @@
 #pragma once
 #include "cycode/Bridge.h"
+#include "cycode/CyInstallerClient.h"
 #include "cycode/Commands.h"
-#include "cycode/Updates.h"
-#include "cycode/UpdateProgress.h"
-#include "cycode/UpdateStorage.h"
-#include "cycode/UpdateHistory.h"
 #include "cycode/EditorOccurrences.h"
 #include "cycode/DiagnosticAnnotations.h"
 #include "cycode/LanguageClient.h"
@@ -30,7 +27,8 @@ class ImageTextures;
 struct ImageTexture;
 struct LaunchOptions {
     std::filesystem::path installation, workspace;
-    std::string theme, language, openFile, keymap, terminalProfile;
+    std::string theme, language, openFile, keymap, terminalProfile, updatedFrom;
+    std::shared_ptr<CyInstallerClient> installer;
     size_t openLine = 0, openColumn = 0;
     bool smoke = false;
     bool disablePlugins = false;
@@ -514,51 +512,20 @@ class Application {
     void updateApplicationUpdates();
     void applicationUpdatesPanel();
     void applicationUpdatesContent();
-    void applicationDownloadProgress();
     void checkApplicationUpdates(bool manual);
-    void downloadApplicationUpdate(updates::DownloadMode mode = updates::DownloadMode::resume);
-    void refreshApplicationUpdates(bool startup = false, bool afterDownload = false);
+    void initializeApplicationUpdates();
+    void openApplicationUpdateWindow();
+    void installerRequest(std::vector<std::string>, std::string operation);
     bool applicationUpdatePending() const;
-    void inspectUpdateStorage();
-    void actOnUpdateStorage();
-    void updateUpdateStorage();
-    void updateStorageContent();
-    void inspectUpdateHistory();
-    void updateUpdateHistory();
-    void updateHistoryContent();
-    std::future<updates::History> updateHistoryFuture_;
-    std::optional<updates::History> updateHistory_;
-    std::optional<size_t> updateHistorySelection_;
-    cyui::TextFilter updateHistoryFilter_;
-    int updateHistoryScope_=0;
-    size_t updateHistoryPage_=0;
-    std::string updateHistoryKey_;
-    std::vector<size_t> updateHistoryMatches_;
-    std::vector<std::string> updateHistoryLabels_;
-    std::future<updates::StorageReview> updateStorageFuture_;
-    std::future<updates::StorageResult> updateStorageActionFuture_;
-    std::optional<updates::StorageReview> updateStorageReview_;
-    std::optional<updates::StorageResult> updateStorageResult_;
-    std::optional<size_t> updateStorageSelection_;
-    bool updateStorageRestore_=false, updateStorageAcknowledged_=false;
-    bool checkUpdatesAtStartup_=true, updateStartupChecked_=false, updateOffer_=false, updateInstallRequested_=false;
-    bool updateCheckManual_=false, updateChecked_=false;
-    bool updateStartupNetwork_=false, updateInspectAfterDownload_=false;
-    std::string skippedUpdate_, updateError_;
-    std::string updateNotice_, updateCacheNotice_, updateDownloadDetails_;
-    updates::DownloadIssue updateDownloadIssue_=updates::DownloadIssue::none;
-    updates::DownloadMode updateDownloadMode_=updates::DownloadMode::resume;
-    updates::Inventory updateInventory_;
+    std::shared_ptr<CyInstallerClient> installer_;
+    std::future<CyInstallerClient::Result> installerFuture_;
+    std::shared_ptr<std::atomic<bool>> installerCancellation_;
+    bool checkUpdatesAtStartup_=true, updateStartupChecked_=false;
+    bool installerInitializationAttempted_=false, installerInitialized_=false;
+    bool installerPreferencesMigrated_=false, legacyUpdateCheckChoice_=false, installerWindowObserved_=false;
+    std::string skippedUpdate_, updateError_, updateNotice_, installerOperation_, updatedFrom_;
+    Json installerResult_;
     double updateStartupTime_=0;
-    std::optional<updates::Release> latestUpdate_;
-    std::optional<updates::Prepared> preparedUpdate_;
-    std::future<std::optional<updates::Release>> updateCheckFuture_;
-    std::future<updates::Prepared> updateDownloadFuture_;
-    std::future<updates::Inventory> updateInspectFuture_;
-    std::shared_ptr<std::atomic<bool>> updateCancellation_;
-    std::shared_ptr<std::atomic<uint64_t>> updateProgress_;
-    std::shared_ptr<updates::DownloadStatus> updateDownloadStatus_;
-    updates::DownloadMeter updateDownloadMeter_;
     void optionsPanel();
     void mcpPanel();
     void palette();
@@ -710,7 +677,7 @@ class Application {
     Json mcpConfiguration() const;
     Json mcpCliConfiguration() const;
     void mcpAccessControls();
-    std::filesystem::path root_;
+    std::filesystem::path root_, configRoot_, dataRoot_;
     std::filesystem::path entry_;
     std::string instance_, layoutIni_;
     Json solution_;

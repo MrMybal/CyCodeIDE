@@ -33,7 +33,7 @@ void Application::startAssistant() {
         if(migrated)saveSettings();
         // The native bridge identifies this Engine, including unsaved buffers.
         const auto key=layoutKey_.empty()?std::to_string(std::hash<std::string>{}(pathUtf8(engine_->workspace()))):layoutKey_;
-        const auto state=root_/"data/automation"/key;
+        const auto state=dataRoot_/"automation"/key;
         automation_=std::make_unique<IdeAutomation>(bridge_->descriptor(),root_/"app/IDEAutomationMethods.json",
             state,coreDescriptor_,preferences);
         assistant_=std::make_unique<AssistantState>();

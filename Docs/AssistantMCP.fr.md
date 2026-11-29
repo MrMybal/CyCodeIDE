@@ -40,6 +40,42 @@ Le choix canonique est enregistré dans `automation.localAccessProfile` ; `enabl
 `allowEditing` et `allowSettings` restent indépendants. Les droits natifs fichiers
 et terminal du fournisseur restent distincts de la politique MCP de l’application.
 
+## Découverte locale (sources de développement, SDK 0.7.5)
+
+Chaque serveur HTTP IDE activé publie `GET /.well-known/cymcp`. La réponse contient
+uniquement `protocol: "mcp"`, `path: "/mcp"`, `name: "CyCodeIDE"`, la version du serveur
+MCP et `requiresToken` selon le profil actif. Aucun jeton n’est demandé, même en
+Protégé ou Jeton seul. Ni outils, arguments, identifiants, chemins de projet ni
+contenu de documents ne sont publiés. Les contrôles Host/Origin restent actifs et
+la réponse utilise `Cache-Control: no-store`. Désactiver le MCP local arrête ses
+serveurs et leurs annonces.
+
+L’identité MCP utilise la version du serveur de protocole SDK (`0.7.5`), comme
+`server/discover` et `initialize` ; la version du produit graphique reste indépendante.
+Free et Local contrôlé annoncent `requiresToken: false` ; Jeton seul et Protégé
+annoncent `true`. `/mcp` dispose d’un handler SDK explicite. `/v1` conserve son
+endpoint, son authentification et ses permissions existantes. Une annonce publique
+ne donne aucun droit sur les opérations protégées.
+
+L’énumération des serveurs et le scan des ports restent la responsabilité de
+CyMCPHub. L’IDE n’ajoute aucun scan, lecture de catalogue en arrière-plan ni
+connexion automatique aux autres applications. La sonde SDK vérifie une seule
+adresse loopback, sans lister ni appeler les outils métier :
+
+```text
+cycode_cli.exe --sdk probe-local-mcp <URL-MCP> --timeout 2
+CyCodeIDE.exe --sdk probe-local-mcp <URL-MCP> --timeout 2
+```
+
+Un endpoint ouvert est signalé `active`. Un endpoint protégé avec une identité
+publique vérifiée est `authentication_required`, avec le nom et la version annoncés.
+Les échecs ou services non MCP restent `unverified`. Un simple 401 ne prouve aucune
+identité. Les métadonnées publiques ne contiennent jamais le jeton d’accès.
+
+La sonde du SDK 0.7.5 identifie aussi les points protégés avec ces métadonnées.
+CyMCPHub 0.3.3 a été vérifié en Free, par URL configurée et par scan des ports ;
+cette version ne présente pas encore l’identité du serveur protégé sans jeton.
+
 ## CLI et MCP externe
 
 Le CLI du Core et ses anciennes commandes sont conservés. L’exécutable IDE accepte

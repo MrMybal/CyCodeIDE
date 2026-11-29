@@ -37,6 +37,40 @@ The canonical choice is saved as `automation.localAccessProfile`, with `enabled`
 `allowEditing` and `allowSettings` kept independently. Provider-native filesystem
 and terminal permissions remain distinct from the application’s MCP policy.
 
+## Local discovery (development sources, SDK 0.7.5)
+
+Each enabled IDE HTTP listener publishes `GET /.well-known/cymcp`. It returns only
+`protocol: "mcp"`, `path: "/mcp"`, `name: "CyCodeIDE"`, the MCP server version and
+`requiresToken` for the active profile. This endpoint needs no token, including in
+Protected and Token only. It publishes no tools, arguments, credentials, workspace
+path or document content. Host/Origin checks still apply and responses use
+`Cache-Control: no-store`. Disabling local MCP stops its listeners and advertisement.
+
+The MCP identity uses the SDK protocol-server version (`0.7.5`), matching
+`server/discover` and `initialize`; the desktop product version remains independent.
+Free and Local controlled advertise `requiresToken: false`; Token only and Protected
+advertise `true`. `/mcp` uses an explicit SDK handler; `/v1` keeps its existing
+endpoint, transport authentication and operation permissions. A public advertisement
+does not grant access to protected operations.
+
+CyMCPHub owns listener enumeration and port scanning. The IDE adds no port scan,
+background catalogue crawl or automatic connection to unrelated applications.
+The SDK probe checks one loopback URL without listing or calling business tools:
+
+```text
+cycode_cli.exe --sdk probe-local-mcp <MCP-URL> --timeout 2
+CyCodeIDE.exe --sdk probe-local-mcp <MCP-URL> --timeout 2
+```
+
+An open MCP endpoint is reported as `active`. A protected endpoint with verified
+public identity is `authentication_required` with the name/version advertised;
+failed or non-MCP endpoints stay `unverified`. A generic 401 alone is not identity
+proof. The public metadata never contains the credential needed to authenticate.
+
+The SDK 0.7.5 probe identifies protected endpoints from this public metadata.
+The installed CyMCPHub 0.3.3 was verified with Free by configured URL and port scan;
+it does not yet display the protected server identity without a token.
+
 ## CLI and external MCP
 
 The existing Core CLI and its legacy commands remain available. The IDE executable

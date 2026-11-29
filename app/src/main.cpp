@@ -1,5 +1,8 @@
 #include "cycode/Application.h"
 #include <cycode/Automation.h>
+#ifdef __linux__
+#include "cycode/HostCli.h"
+#endif
 #include "cycode/ImageFile.h"
 #include <SDL3/SDL_opengl.h>
 #include <algorithm>
@@ -35,11 +38,16 @@ static std::vector<std::string> arguments(int argc, char **argv) {
 }
 int main(int argc, char **argv) {
     auto cliArguments=arguments(argc,argv);
-    if(cliArguments.size()>1 && cliArguments[1]=="--sdk"){cliArguments.erase(cliArguments.begin()+1);return cycode::automation::runCli(cliArguments);}
+    if(cliArguments.size()>1 && cliArguments[1]=="--sdk") {
+#ifdef __linux__
+        return cycode::runHostCli(cliArguments,std::filesystem::read_symlink("/proc/self/exe").parent_path());
+#else
+        cliArguments.erase(cliArguments.begin()+1);return cycode::automation::runCli(cliArguments);
+#endif
+    }
     SDL_Window *window = nullptr;
     SDL_GLContext glContext = nullptr;
     bool automated = false;
-    std::unique_ptr<cycode::NativeFileLease> installationLease;
     std::filesystem::path installation;
     try {
 #ifdef _WIN32
@@ -61,8 +69,7 @@ int main(int argc, char **argv) {
         if (options.installation.empty())
             throw std::runtime_error("Cannot locate app/CyTool.json beside the CyCodeIDE installation");
         installation = options.installation;
-        installationLease=cycode::updates::installationUse(installation);
-        std::string capture, testReport, capturePanel;
+        std::string capture, testReport, capturePanel, testCompleteFile;
         cycode::Json testKeys = cycode::Json::array();
         std::string testProject;
         bool testWaitIdle = false;
@@ -74,7 +81,8 @@ int main(int argc, char **argv) {
                     throw std::runtime_error("Missing command line value");
                 return args[++i];
             };
-            if (args[i] == "--workspace")
+            if (args[i] == "--cy-updated-from") options.updatedFrom = next();
+            else if (args[i] == "--workspace")
                 options.workspace = cycode::utf8Path(next());
             else if (args[i] == "--open")
                 options.openFile = next();
@@ -109,6 +117,7 @@ int main(int argc, char **argv) {
                 capture = next();
             else if (args[i] == "--test-report")
                 testReport = next();
+            else if (args[i] == "--test-complete-file") testCompleteFile=next();
             else if (args[i] == "--capture-panel")
                 capturePanel = next();
             else if (args[i] == "--test-navigation")
@@ -138,9 +147,26 @@ int main(int argc, char **argv) {
         }
         automated = options.smoke || options.testSession;
         if (!capturePanel.empty() && (!automated || capture.empty())) throw std::runtime_error("Panel capture requires an automated capture session");
-        if ((!testReport.empty() || !options.testNavigation.is_null() || !options.testCompletion.is_null() || !options.testAssistant.is_null() || options.testWindows || options.testHidden || options.testHighlights || !testKeys.empty() || !testProject.empty() || testWaitIdle) &&
+        if ((!testReport.empty() || !testCompleteFile.empty() || !options.testNavigation.is_null() || !options.testCompletion.is_null() || !options.testAssistant.is_null() || options.testWindows || options.testHidden || options.testHighlights || !testKeys.empty() || !testProject.empty() || testWaitIdle) &&
             !options.testSession)
             throw std::runtime_error("Navigation test/report requires --test-frames");
+        options.installer=std::make_shared<cycode::CyInstallerClient>(installation);
+        if(options.installer->installation()==cycode::CyInstallerClient::Installation::repair)
+            throw std::runtime_error(options.installer->diagnostic()+" Repair CyCodeIDE with the verified CyInstaller setup before using this damaged installation.");
+#ifdef CYCODE_IDE_ENABLE_UPDATES
+        // Before workspace/data initialization and before creating the UI thread's
+        // window. Never count automated captures or SDK/CLI invocations as starts.
+        if(!automated && options.installer->managed()) {
+            const auto started=options.installer->run({"startup"});
+            if(!started.ok() || (started.code!=0 && started.code!=103))
+                options.installer->requireRepair(started.error.empty()?"Unexpected CyInstaller startup result.":started.error);
+            else if(started.code==103) {
+                if(!options.installer->showWindow(true))
+                    throw std::runtime_error("Cannot open CyInstaller startup recovery. Repair this installation.");
+                SDL_Quit();return 0;
+            }
+        }
+#endif
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
 #ifdef __APPLE__
@@ -172,7 +198,7 @@ int main(int argc, char **argv) {
         io.ConfigViewportsNoDefaultParent = true;
         io.ConfigDpiScaleFonts = true;
         io.ConfigDpiScaleViewports = true;
-        std::filesystem::create_directories(options.installation / "data/settings");
+        std::filesystem::create_directories(options.installer->configDirectory());
         io.IniFilename = nullptr; // Application selects the workspace's layout and owns its filename.
         ImGui_ImplSDL3_InitForOpenGL(window, glContext);
         if (!ImGui_ImplOpenGL3_Init(glsl))
@@ -278,7 +304,11 @@ int main(int argc, char **argv) {
                 // Async data can finish during this frame while ImGui queues
                 // tab selection/font updates for the next one. Capture settled UI.
                 idleFrames=app.busy()?0:std::min(idleFrames+1,4);
-                if (frameLimit && frames >= frameLimit &&
+                // External acceptance drivers finish their RPC/chat assertions before
+                // releasing this bounded session; rendering speed is not a test clock.
+                const bool testComplete=!testCompleteFile.empty() && frames%10==0 &&
+                    std::filesystem::exists(cycode::utf8Path(testCompleteFile));
+                if (frameLimit && (frames >= frameLimit || testComplete) &&
                     (!options.smoke || app.readyToCapture() || SDL_GetTicks() - started > 15000) &&
                     (!testWaitIdle || idleFrames>=4 || SDL_GetTicks() - started > 180000) &&
                     (app.readyToFinishTests() || (!app.busy() && SDL_GetTicks() - started > 30000) || SDL_GetTicks() - started > 180000)) {

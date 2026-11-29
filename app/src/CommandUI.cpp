@@ -211,7 +211,7 @@ bool Application::commandEnabled(const std::string &id) const {
         const auto server=languageState_.value("servers",Json::object()).value(engine_->languageBackendFor(active_),Json::object());
         return !server.value("ready",false) || server.value("methods",Json::object()).value("codeActions",false);
     }
-    if(id=="app.checkUpdates")return !smoke_ && !testSession_ && !applicationUpdatePending() && updates::platform()!="unsupported";
+    if(id=="app.checkUpdates")return !smoke_ && !testSession_ && !applicationUpdatePending();
     const auto command = findCommand(id);
     if (!command) return extensionCommandEnabled(id);
     if (command->context != CommandContext::global && active_.empty()) return false;

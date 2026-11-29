@@ -236,74 +236,20 @@ struct ApplicationModuleTests {
             app.smoke_=true;app.languageState_=status;
         }
         {
-            app.checkApplicationUpdates(true);require(!app.updateCheckFuture_.valid(),"Test session started update network I/O");
-            app.downloadApplicationUpdate(updates::DownloadMode::fresh);
-            require(!app.updateDownloadFuture_.valid(),"Test session started a fresh update transfer");
-            app.refreshApplicationUpdates(false,true);
-            require(!app.updateInspectFuture_.valid(),"Test session refreshed a failed download");
-            app.refreshApplicationUpdates();require(!app.updateInspectFuture_.valid(),"Test session started update cache I/O");
-            app.inspectUpdateStorage();require(!app.updateStorageFuture_.valid(),"Test session inspected update storage");
-            app.updateStorageAcknowledged_=true;app.actOnUpdateStorage();
-            require(!app.updateStorageActionFuture_.valid(),"Test session changed cached downloads");app.updateStorageAcknowledged_=false;
-            app.updateInstallRequested_=true;app.done_=app.quitRequested_=true;
-            require(!app.finishQuit() && !app.done_ && !app.quitRequested_,"Test session launched installer or closed the app");
-            const auto skip=app.skippedUpdate_;app.smoke_=app.testSession_=false;app.updateStartupChecked_=true;
-            app.updateCancellation_=std::make_shared<std::atomic<bool>>(false);app.skippedUpdate_="0.3.0";
-            updates::Release release;release.version="0.3.0";release.page="https://github.com/MrMybal/CyCode/releases/tag/v0.3.0";
-            std::promise<std::optional<updates::Release>> check;app.updateCheckFuture_=check.get_future();check.set_value(release);
-            app.updateApplicationUpdates();require(app.latestUpdate_ && !app.updateOffer_,"Skipped update proposed on startup");
-            app.updateCheckManual_=true;std::promise<std::optional<updates::Release>> manual;app.updateCheckFuture_=manual.get_future();manual.set_value(release);
-            app.updateApplicationUpdates();require(app.updateOffer_,"Manual check could not review a skipped update");
-            app.updateOffer_=false;app.updateCancellation_->store(true);
-            std::promise<std::optional<updates::Release>> cancelled;app.updateCheckFuture_=cancelled.get_future();cancelled.set_value(std::nullopt);
-            app.updateApplicationUpdates();require(!app.updateChecked_ && !app.updateOffer_,"Cancelled check reported up to date");
-            app.updateCancellation_->store(false);app.updateChecked_=false;
-            updates::Inventory cached;cached.prepared=updates::Prepared{};cached.prepared->version="0.3.0";
-            std::promise<updates::Inventory> scan;app.updateInspectFuture_=scan.get_future();scan.set_value(cached);
-            app.updateApplicationUpdates();require(app.preparedUpdate_ && !app.updateOffer_ && !app.updateInstallRequested_,"Cached skipped update restored installation consent");
-            std::promise<std::optional<updates::Release>> refresh;app.updateCheckFuture_=refresh.get_future();refresh.set_value(std::nullopt);
-            app.updateApplicationUpdates();require(app.preparedUpdate_.has_value(),"Network check discarded a verified cached update");
-            app.preparedUpdate_->digest=std::string(64,'a');release.asset.digest=std::string(64,'b');
-            std::promise<std::optional<updates::Release>> replaced;app.updateCheckFuture_=replaced.get_future();replaced.set_value(release);
-            app.updateApplicationUpdates();require(!app.preparedUpdate_,"Replaced release asset retained stale cached digest");
-            app.preparedUpdate_.reset();app.updateInventory_={};app.updateNotice_.clear();
-            app.updateOffer_=false;app.latestUpdate_.reset();app.skippedUpdate_=skip;app.smoke_=app.testSession_=true;
-            app.updateInstallRequested_=true;app.quitRequested_=false;app.smoke_=app.testSession_=false;
-            app.updateApplicationUpdates();require(!app.updateInstallRequested_,"Cancelled close retained install intent");
-            // Inject only completed futures: no transfer/cache operation is launched.
-            app.preparedUpdate_.reset();app.latestUpdate_.reset();app.updateOffer_=false;
-            app.updateInspectAfterDownload_=true;
-            app.updateDownloadIssue_=updates::DownloadIssue::integrity;
-            app.updateDownloadDetails_="Preserved diagnostic";
-            app.updateNotice_="Download cancelled. Received bytes are retained for an explicit retry.";
-            app.updateCancellation_->store(false);
-            updates::Inventory afterDownload;afterDownload.prepared=updates::Prepared{};
-            afterDownload.prepared->version="0.4.0";
-            std::promise<updates::Inventory> retained;app.updateInspectFuture_=retained.get_future();retained.set_value(afterDownload);
-            app.updateApplicationUpdates();
-            require(app.preparedUpdate_ && !app.updateOffer_ && !app.updateInstallRequested_ &&
-                    app.updateDownloadIssue_==updates::DownloadIssue::integrity && app.updateDownloadDetails_=="Preserved diagnostic",
-                    "Post-download inspection lost feedback or reopened a proposal");
-            app.latestUpdate_=updates::Release{};app.latestUpdate_->version="0.4.0";
-            app.latestUpdate_->asset.digest=std::string(64,'b');afterDownload.prepared->digest=std::string(64,'a');
-            app.updateInspectAfterDownload_=true;
-            std::promise<updates::Inventory> quietReplaced;app.updateInspectFuture_=quietReplaced.get_future();quietReplaced.set_value(afterDownload);
-            app.updateApplicationUpdates();require(!app.preparedUpdate_ && !app.updateOffer_,"Quiet refresh restored a replaced release digest");
-            app.updateInspectAfterDownload_=true;app.updateCancellation_->store(true);
-            std::promise<updates::Inventory> stopRefresh;app.updateInspectFuture_=stopRefresh.get_future();stopRefresh.set_value({});
-            app.updateApplicationUpdates();
-            require(app.updateNotice_=="Download cancelled. Received bytes are retained for an explicit retry." &&
-                    !app.updateCacheNotice_.empty() && app.updateDownloadDetails_=="Preserved diagnostic",
-                    "Cancelled local refresh overwrote the original download result");
-            app.updateCancellation_->store(false);app.updateInspectAfterDownload_=true;
-            std::promise<updates::Inventory> failedRefresh;app.updateInspectFuture_=failedRefresh.get_future();
-            failedRefresh.set_exception(std::make_exception_ptr(std::runtime_error("Injected inspection failure")));
-            app.updateApplicationUpdates();
-            require(!app.updateCacheNotice_.empty() && app.updateDownloadIssue_==updates::DownloadIssue::integrity &&
-                    app.updateDownloadDetails_=="Preserved diagnostic","Failed refresh lost download diagnosis");
-            app.updateDownloadIssue_=updates::DownloadIssue::none;app.updateDownloadDetails_.clear();
-            app.updateNotice_.clear();app.updateCacheNotice_.clear();app.latestUpdate_.reset();
-            app.smoke_=app.testSession_=true;
+            app.checkApplicationUpdates(true);app.initializeApplicationUpdates();app.openApplicationUpdateWindow();
+            require(!app.installerFuture_.valid(),"Test session launched CyInstaller");
+            ProcessResult process;process.exitCode=100;
+            process.output="{\"type\":\"progress\"}\n{ \"type\": \"result\", \"code\":100, \"latest_version\":\"0.2.7\"}\n";
+            const auto available=CyInstallerClient::parse(process);
+            require(available.ok() && available.code==100,"Valid engine result rejected");
+            process.exitCode=5;process.output="{\"type\":\"result\",\"code\":5,\"message\":\"offline\"}\n";
+            require(!CyInstallerClient::parse(process).ok(),"Failed check reported success");
+            process.exitCode=0;process.output="no final JSON result";
+            require(!CyInstallerClient::parse(process).ok(),"Missing result reported up to date");
+            process.output="{\"type\":\"result\",\"code\":0}\n";process.cancelled=true;
+            require(!CyInstallerClient::parse(process).ok(),"Cancelled process reported success");
+            process.cancelled=false;process.exitCode=103;process.output="{\"type\":\"result\",\"code\":103}\n";
+            require(CyInstallerClient::parse(process,true).ok() && !CyInstallerClient::parse(process).ok(),"Rollback code accepted outside startup");
         }
         const auto uri=LanguageClient::uri(folder/"workspace/sample.cpp");
         Json published={{"ready",true},{"enabled",true},{"semanticGeneration",1},{"diagnosticGeneration",1},

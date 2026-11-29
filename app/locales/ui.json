@@ -7930,5 +7930,65 @@
   "Syntax language: click to choose automatic detection or a manual mode.": {
     "en": "Syntax language: click to choose automatic detection or a manual mode.",
     "fr": "Langage de coloration : choisir la détection automatique ou un mode manuel."
+  },
+  "Cannot open CyInstaller. Repair this installation or use the verified offline setup.": {
+    "en": "Cannot open CyInstaller. Repair this installation or use the verified offline setup.",
+    "fr": "Impossible d’ouvrir CyInstaller. Réparez cette installation ou utilisez le setup hors ligne vérifié."
+  },
+  "CyInstaller is open. Save your documents when it requests normal closure; Later keeps the IDE open.": {
+    "en": "CyInstaller is open. Save your documents when it requests normal closure; Later keeps the IDE open.",
+    "fr": "CyInstaller est ouvert. Enregistrez vos documents lorsqu’il demande la fermeture normale ; Plus tard laisse l’IDE ouvert."
+  },
+  "Application updated. Startup confirmed.": {
+    "en": "Application updated. Startup confirmed.",
+    "fr": "Application mise à jour. Démarrage confirmé."
+  },
+  "Automatic updates are disabled in a development checkout.": {
+    "en": "Automatic updates are disabled in a development checkout.",
+    "fr": "Les mises à jour automatiques sont désactivées dans un dépôt de développement."
+  },
+  "Install or repair CyCodeIDE with the verified CyInstaller setup to enable managed updates.": {
+    "en": "Install or repair CyCodeIDE with the verified CyInstaller setup to enable managed updates.",
+    "fr": "Installez ou réparez CyCodeIDE avec le setup CyInstaller vérifié pour activer les mises à jour gérées."
+  },
+  "For the first migration, choose a separate empty folder and preserve the old data backup.": {
+    "en": "For the first migration, choose a separate empty folder and preserve the old data backup.",
+    "fr": "Pour la première migration, choisissez un dossier vide distinct et conservez la sauvegarde des anciennes données."
+  },
+  "Retry CyInstaller initialization": {
+    "en": "Retry CyInstaller initialization",
+    "fr": "Réessayer l’initialisation de CyInstaller"
+  },
+  "Open CyInstaller update window": {
+    "en": "Open CyInstaller update window",
+    "fr": "Ouvrir la fenêtre de mise à jour CyInstaller"
+  },
+  "CyInstaller operation in progress...": {
+    "en": "CyInstaller operation in progress...",
+    "fr": "Opération CyInstaller en cours..."
+  },
+  "CyInstaller operation failed": {
+    "en": "CyInstaller operation failed",
+    "fr": "Échec de l’opération CyInstaller"
+  },
+  "Offline result from CyInstaller cache. A fresh online check has not succeeded.": {
+    "en": "Offline result from CyInstaller cache. A fresh online check has not succeeded.",
+    "fr": "Résultat hors ligne issu du cache CyInstaller. Aucune nouvelle vérification en ligne n’a abouti."
+  },
+  "CyInstaller returned a cached observation.": {
+    "en": "CyInstaller returned a cached observation.",
+    "fr": "CyInstaller a renvoyé une observation en cache."
+  },
+  "CyInstaller manages channels, release notes, downloads, integrity checks, installation and rollback. Opening its window does not close the IDE.": {
+    "en": "CyInstaller manages channels, release notes, downloads, integrity checks, installation and rollback. Opening its window does not close the IDE.",
+    "fr": "CyInstaller gère les canaux, notes, téléchargements, contrôles d’intégrité, installations et retours arrière. Ouvrir sa fenêtre ne ferme pas l’IDE."
+  },
+  "Discard incompatible legacy skipped version": {
+    "en": "Discard incompatible legacy skipped version",
+    "fr": "Abandonner l’ancienne version ignorée incompatible"
+  },
+  "Reset skipped versions": {
+    "en": "Reset skipped versions",
+    "fr": "Réinitialiser les versions ignorées"
   }
 }

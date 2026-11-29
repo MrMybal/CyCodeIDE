@@ -1,82 +1,45 @@
-# CyCodeIDE application updates
+# CyCodeIDE installation and updates
 
-CyCodeIDE uses the native Core update library, compiled once with the immutable
-consumer identity `CyCodeIDE`, repository `MrMybal/CyCodeIDE`, and the IDE version.
-It does not subscribe to the historical CyCode or Reader release streams.
+[Français](Updates.fr.md)
 
-Open **View → Application updates** to check stable GitHub Releases, review release
-notes, download or resume a verified package, and inspect download/history records.
-Startup checks are optional in preferences. A check never downloads or installs.
-**Later** and **Skip this version** retain their existing explicit behavior.
+CyCodeIDE 0.2.6 uses CyInstaller for Windows/Linux installations and autonomous portable copies. The permanent application ID remains `mrmybal.cycodeide` and releases come from `MrMybal/CyCodeIDE`.
 
-On Windows x64, downloaded assets require GitHub's SHA-256 digest and the exact
-`CyCodeIDE-VERSION-windows-x64.zip` or `-setup.exe` name. Native services validate
-the repository, size, product-bound metadata, file paths, managed-file hashes,
-installation identity and update revision before replacement. The ZIP is stored,
-not ZIP64, and contains a `CyCodeIDE-VERSION/` folder with `manifest.json`.
+## Choose a distribution
 
-**Install update and restart** first follows normal document save/discard and
-close handling. The staged, hash-verified `CyCodeIDEUpdater.exe` waits for all
-instances using that installation. It uses the same native leases, transactions,
-rollback journals and explicit recovery services. It does not forcibly close
-other instances. User `data/`, settings and unknown files remain outside the
-managed payload; local edits to managed files block replacement. Interrupted
-updates retain their recovery records and backups.
+| Format | Use |
+| --- | --- |
+| Windows `-setup.exe` | Install the application and its local engine. |
+| Linux `-setup.run` | Per-user CyInstaller installation. |
+| Linux `.deb` | Install the verified local package with APT; no publisher repository is required. |
+| `-portable.zip` | Extract the complete folder, then run the application. |
+| `-portable-payload.zip` | Updater input; use the complete portable archive for a first installation. |
 
-Development checkouts and older/foreign manifests cannot be replaced. The first
-update-capable copy must come from a complete CyCodeIDE package. Linux/macOS use
-the release link; automatic transport and installation there remain unsupported.
-The system accepts a newer stable version only, with no downgrade or prerelease.
+An OpenGL driver and the project's own compilers/language servers remain prerequisites. Linux packages target x64 Ubuntu 24.04. Optional Python compatibility commands use system Python 3 on Linux.
 
-Private releases read `CYCODEIDE_UPDATE_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` from
-the environment. Credentials are not saved in preferences, manifests or logs.
-Keep all tokens out of command examples and package input directories.
+## Verification policy
 
-## Authoring packages
+This release explicitly uses **GitHub mode without a key**: the configured repository, HTTPS and SHA-256 protect the distribution path and file integrity. It does **not** claim a cryptographic publisher signature. No GitHub credential is embedded. A private repository would require release assets accessible without authentication for online checks/downloads.
 
-The production build includes the IDE helper and the canonical EN/FR offline
-manual. It keeps `BUILD_TESTING=OFF` and does not run an application or native test.
-`--without-updates` explicitly disables release checks in development builds;
-the package author refuses such a build for update distribution.
+An installation that has already adopted Ed25519 or a root authority refuses a downgrade to GitHub mode through an ordinary update. Keep that trust chain or perform an explicit independent migration. Published CyCodeIDE versions through 0.2.5 use the former updater, not an established CyInstaller Ed25519 chain.
 
-```sh
-python app/scripts/build.py --fetch
-python app/scripts/package_windows.py --build runtime/build --mcp-bundle <verified-stdlib-bundle> --tools-root <verified-runtime-tools> --iscc <ISCC.exe>
-```
+## Migrate an older installation
 
-The author reuses the exact pinned Core's pure package validation, PE resource
-reader, archive writer, MSVC runtime staging and installer compiler. Prepare the
-stdlib-only Python compatibility bundle with the selected Core's
-`manager_bundle.py` and `manager-runtime.lock.json`. No CyToolsCore wheel, Python
-MCP server or Python site-packages are included. Runtime tools must match the
-Core's locked ripgrep archive and binary hashes.
+Save work and close the old application. Keep a complete independent backup of its `data/` outside both application folders. Leave projects at their own locations.
 
-The package includes the native CLI, VCS providers, app-local MSVC runtime,
-native CyMCPSDK assistant, stdlib-only Python compatibility runtime, fonts, locales, notices and complete manual. Build trees,
-credentials, downloaded source archives and user state are excluded. Each
-manifest records the product/repository, IDE version, source commit and dependency
-locks. `SHA256SUMS.txt` records the authored artifacts. `--portable-only` omits
-Setup. `--allow-local-changes` is an explicit local review mode and records that
-the package is not reconstructed solely from its source commit.
+For an installed copy, run the new offline setup into a **separate empty folder**. For an old portable, extract the new complete portable into a separate folder. Transfer compatible settings/history explicitly; do not copy an old updater, cached executable, descriptor or registration into `_cyinstall/`.
 
-Creating packages does not upload them. A release must publish a matching
-stable tag and complete assets in **MrMybal/CyCodeIDE**, with accessible
-corresponding sources. GitHub Actions remain disabled. Source pushes, release
-publication and installation are distinct authorizations.
+The optional `app/scripts/migrate_cyinstaller_state.py` shows a plan first. Copying requires `--apply --confirm-apps-closed`, a NEW independent backup and conflict-free destinations. It never deletes the original data. Retain the old copy until preferences, MCP access choices, sessions and conversations are checked.
 
-## Validation boundary
+## Use application updates
 
-Production compilation, source/data checks, inert authoring checks and PE/ZIP/hash
-inspection can run under the current local policy. They do not establish GUI,
-clipboard, installer execution, restart or real online update acceptance. Do not
-launch project GUI/CLI/helper/installer/native-test executables while the antivirus
-investigation suspends those checks. Preserve the exact build/scan/package report
-and list any checks not performed before a public binary release.
+Open **View → Application updates → Open CyInstaller update window**. The engine next to this copy under `_cyinstall/` handles channels, notes, Later/Skip, download, integrity checks, replacement and rollback. Save or discard using the existing IDE dialogs when an accepted update requests normal closure. Cancelling closure keeps the application open. Other copies and installations are independent; no forced termination is configured.
 
+Manual checks run without `--auto`; startup checks use it. Errors never mean “up to date”. Startup confirmation and `--cy-updated-from` belong to the lifecycle; the version argument is never opened as a project. A healthy initialized workspace confirms its start. Repeated failed starts can offer rollback.
 
-The 0.2.5 release received an explicit exception for isolated production
-CLI/MCP/chat and hidden-GUI acceptance with a local simulated provider. Those
-checks covered Free without a token, Protected token checks, preserved profiles,
-argument validation, CLI and chat. They do not validate installer execution, real provider accounts,
-replacement/restart or clean-machine behavior. The general execution restrictions
-and GitHub Actions pause remain in effect.
+## Data locations
+
+- Windows installed: `%APPDATA%/Cyberalien/CyCodeIDE-CyInstaller/config` for preferences; `%LOCALAPPDATA%/Cyberalien/CyCodeIDE-CyInstaller/data` for assistant data, with cache/log siblings.
+- Linux `.deb`: per-user XDG directories below `Cyberalien/CyCodeIDE-CyInstaller`, not `/opt`, `/etc` or `/var/lib` for personal data. The `.run` uses the paths recorded by its installation.
+- Portable: `data/settings`, `data`, `data/cache`, `data/logs`; `profiles/` is also preserved. Paths are resolved from **this portable root**, never the working directory. Move the whole folder with `_cyinstall/` and its data.
+
+Missing or invalid engine/metadata requires repair or a known complete distribution. The application never manufactures a receipt or silently falls back to the old updater. Keep backups before repair, rollback or uninstall.

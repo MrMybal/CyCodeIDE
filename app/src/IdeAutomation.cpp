@@ -100,7 +100,7 @@ IdeAutomation::IdeAutomation(const std::filesystem::path& nativeDescriptor,
     },options);
     runtime.host->addPrincipal("ide-read",{});
     permissions(false,false);
-    runtime.mcp=runtime.host->mcpServer();
+    runtime.mcp=runtime.host->mcpServer("CyCodeIDE");
     auto endpoint=[this](const std::string& role){
         return [this,role](const Json& input,const cymcp::CallContext& incoming)->Json {
             auto actor=incoming;actor.principal=role;
@@ -123,8 +123,20 @@ IdeAutomation::IdeAutomation(const std::filesystem::path& nativeDescriptor,
     std::string read,edit;
     if(enabled) {
         auto server=[&](const std::string& credential,const std::string& role){
-            if(access.require_token)return std::make_unique<cymcp::LocalHttpServer>(credential,endpoint(role),4);
-            return std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{},endpoint(role),4);
+            const auto handler=endpoint(role);
+            cymcp::LocalMcpEndpoint advertisement;
+            advertisement.name="CyCodeIDE";
+            // Match the SDK server/discover and initialize serverInfo version.
+            advertisement.version=cymcp::version;
+            advertisement.requires_token=[required=access.require_token]{return required;};
+            // /mcp has its explicit handler; /v1 keeps the existing endpoint and
+            // authentication. No workspace, credentials or tool schema is advertised.
+            advertisement.handler=handler;
+            if(access.require_token)return std::make_unique<cymcp::LocalHttpServer>(
+                credential,handler,4,cymcp::provider_message_limit,std::move(advertisement));
+            return std::make_unique<cymcp::LocalHttpServer>(
+                cymcp::LocalHttpServer::UnauthenticatedLoopback{},handler,4,
+                cymcp::provider_message_limit,std::move(advertisement));
         };
         runtime.reader=server(readToken,"ide-read");runtime.editor=server(editToken,"ide-edit");
         read="http://127.0.0.1:"+std::to_string(runtime.reader->start());
@@ -132,6 +144,7 @@ IdeAutomation::IdeAutomation(const std::filesystem::path& nativeDescriptor,
     }
     const auto url=[&](const std::string& base,const char* path){return base.empty()?std::string{}:base+path;};
     runtime.connection={{"protocol","cycode-core/1"},{"sdk","CyMCPSDK"},{"application","CyCodeIDE"},
+        {"applicationVersion",CYCODE_IDE_VERSION},{"sdkVersion",cymcp::version},
         {"url",url(read,"/v1")},{"readUrl",url(read,"/v1")},{"editUrl",url(edit,"/v1")},
         {"mcpReadUrl",url(read,"/mcp")},{"mcpEditUrl",url(edit,"/mcp")},{"readToken",readToken},{"editToken",editToken},
         {"localAccessProfile",mcpAccessProfileId(options.localAccessProfile)},{"enabled",enabled},

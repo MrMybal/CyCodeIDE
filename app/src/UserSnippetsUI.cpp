@@ -79,7 +79,6 @@ void Application::userSnippetsPanel() {
         if(!userSnippetsDiscard_.empty() && !pending) {
             cyui::callout(cyui::Tone::warning,tr("User snippets have unsaved changes."));
             if(cyui::primaryButton(tr("Keep editing"))) {
-                if(userSnippetsDiscard_=="quit")updateInstallRequested_=false;
                 userSnippetsDiscard_.clear();
             }
             ImGui::SameLine();

@@ -68,6 +68,7 @@ def stage(core, ide, destination, cli, host_executable, *, sdk_source=None, cyui
                     copy(source,Path('app')/folder/target)
     if sdk_source:
         copy(sdk_source/'THIRD_PARTY_NOTICES.md',Path('app/licenses/CyMCPSDK-NOTICES.md'))
+        copy(sdk_source/'third_party/curl/COPYING',Path('app/licenses/curl.txt'))
     if cyui_source:
         copy(cyui_source/'third_party/md4c/LICENSE.md',Path('app/licenses/md4c.txt'))
     copy(ide / 'icons/CyCode.png', Path('icons/CyCode.png'))
@@ -96,8 +97,10 @@ def distribution_source_digest(ide):
 
 def record_distribution(ide, metadata_path):
     info=json.loads(metadata_path.read_text(encoding='utf-8'))
-    executable=Path(info['executable']);helper=Path(info['helper'])
-    binaries=[executable,helper,executable.parent/'cycode_cli.exe']
+    executable=Path(info['executable'])
+    if info.get('updateBackend')!='CyInstaller' or info.get('schemaVersion')!=2:
+        raise ValueError('Reconfigure the distribution for the CyInstaller backend')
+    binaries=[executable,executable.parent/('cycode_cli.exe' if executable.suffix=='.exe' else 'cycode_cli')]
     if any(not p.is_file() or p.is_symlink() for p in binaries):
         raise ValueError('Missing or redirected final distribution executable')
     receipt={'metadata':info,'sourceDigest':distribution_source_digest(ide),

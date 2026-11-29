@@ -1,5 +1,3 @@
-#include "../src/UpdateFeedback.h"
-static_assert(cycode::updates::detail::downloadFeedback(cycode::updates::DownloadIssue::response).code == "response");
 #include "cycode/Application.h"
 #include <fstream>
 #include <iostream>
@@ -43,9 +41,8 @@ struct ApplicationWorkflowTests {
             options.testSession = true;
             options.disablePlugins = true;
             Application app(options, nullptr);
-            app.inspectUpdateHistory();
-            check(!app.updateHistoryFuture_.valid() && !app.updateHistory_,
-                  "Test session inspected real update history");
+            app.initializeApplicationUpdates();
+            check(!app.installerFuture_.valid(), "Test session launched CyInstaller");
             app.open("main.cpp");
             auto settle = [&] {
                 const auto end = std::chrono::steady_clock::now() + std::chrono::seconds(15);

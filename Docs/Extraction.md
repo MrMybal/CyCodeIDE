@@ -4,6 +4,119 @@ The presentation was extracted from CyCode af0c149e1366c3b50d5e509153dbab380dc3f
 This guide covers contributor build settings and shared-service integration.
 For application features, downloads and first steps, read the [README](../README.md).
 
+## Offline help — CyDoc 0.2.0
+
+The IDE owns its reader toolchain in [`.CyDocBuild/`](../.CyDocBuild/README.md),
+pinned to CyDoc `9837f815cdaa67e3206f68e15d04f4700f040dbf`. The build overlays
+IDE user pages on the pinned Core manual and regenerates public API references
+in an isolated workspace. It does not modify Core or copy raw source listings.
+
+Use `python -B .CyDocBuild/build.py`; the existing app script remains a compatibility
+entry point. CMake uses this IDE-owned package's native link helper. Staging and
+packaging require the complete bilingual export and verify image/gallery/graph
+modules, local resources, stable addresses, notices and contextual help targets.
+Human help access is described in [English](Manual.md) and [French](Manual.fr.md).
+
+## Unreleased sources — CyInstaller / 0.2.6 / 2026-11-27
+
+The IDE now owns one process adapter for installed CyInstaller 0.1.0, pinned to
+`a74e1b751e895cb60b6755e21f2bd387b040e91e` in `.cyinstaller/engine-source.lock.json`.
+The application's permanent ID is `mrmybal.cycodeide`; its distribution repository
+remains `MrMybal/CyCodeIDE`. The engine version is independent of IDE 0.2.6.
+Read [the migration guide](Updates.md) and [local authoring](../.cyinstaller/README.md).
+
+`CyInstallerClient` resolves only the engine next to the explicit installation
+root. Core Process owns bounded/cancellable CLI calls; a small GUI process relay
+keeps the update window alive through normal IDE shutdown. The final JSON result
+and process status are checked. Only the engine selects/downloads/verifies/applies
+releases. Check errors never preserve an old “up to date” observation. No old IDE
+helper is built or shipped, and no automatic fallback exists. Historical updater
+sources are retained unchanged for review. The Core update library remains linked
+because its SDK/CLI NativeOwner still needs `installationUse`; it does not drive
+the IDE update panel.
+
+`startup` precedes workspace initialization; 103 relays to the engine recovery UI.
+A healthy workspace confirms from a worker. The main parser consumes
+`--cy-updated-from`. Save/discard and multi-window preferences stay in the existing
+IDE flow, with graceful-only process closure. Explicit legacy check/skip choices
+are converted through `config`/`skip`, then the engine owns these settings.
+
+Managed configuration and data use separate external directories taken from the
+engine-created installation record. Development/unmanaged copies retain their
+historical paths. The optional migration tool plans first, backs up to a new
+independent directory, copies only compatible state and rejects conflicts; it
+never moves the old source or imports updater/bridge state. Projects remain with
+the existing Core owners. No installation is fabricated by copying a helper.
+
+The package author keeps the existing source/binary identity and locked-runtime
+checks. It creates a complete application folder; signed artifacts are delegated
+to CyInstaller `release`, optionally with its real previous `update.json`. Source
+changes never publish files or add/enable/run workflows. A public signing key is
+still unconfigured until trusted native keygen/public-key import is authorized.
+No private key is kept in the repository.
+
+The standalone engine CLI/UI compiled with `CYI_BUILD_TESTS=OFF`. Windows x64
+Release IDE 0.2.6 also compiled and linked with `BUILD_TESTING=OFF`; the complete
+local review folder contains 180 files without an old helper, receipt or user state. Twenty-two inert
+Python checks, canonical Core/Reader contracts and 27 panel help aliases pass.
+The IDE-owned EN/FR update pages are rebuilt with the pinned official CyDoc tooling
+and canonical Core API generators in an isolated authoring directory; no Core
+manual/source is edited. The export validates 680 pages, 6,932 routes and complete
+bilingual anchors. Native installer/GUI/relaunch/rollback tests require a new
+owner exception beyond the earlier MCP/chat scope and remain pending. No
+installer/release is published; Linux/macOS and a clean machine remain unverified.
+
+## Unreleased sources — MCP discovery 0.7.5 / 2026-11-26
+
+The clean Core dependency is locked to local commit
+`36c7f630f4888bd0757ed5026f08b9acce1c76f5`; its SDK lock selects 0.7.5
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`. The SDK is compiled from local
+sources, including Core/Platform/HTTP/MCP/AI and the existing host ChatUI sources.
+libcurl is now required by HTTP clients; `--curl-root` / `CURL_ROOT` select its
+installation. The reviewed Windows prefix uses static libcurl 8.23.0 with Schannel.
+The SDK and its curl license are retained in staged resources.
+
+The pinned Core commit is published on CyCode/main. This workspace keeps a clean local
+dependency cache; an explicit clean source may also be selected with `--core-root`. No upstream source is patched. Reader, CyUI and native
+plugin contracts retain their existing locks/versions.
+
+`Host::mcpServer("CyCodeIDE")` reuses the native registry, jobs and resources.
+`LocalMcpEndpoint` publishes public identity on each existing IDE HTTP listener.
+Its `requires_token` callback matches the selected profile, and its explicit MCP
+handler leaves `/v1` authentication and permissions intact. Free remains the
+unset-profile default; existing explicit choices and independent settings are
+preserved. The SDK's protocol-server identity version is 0.7.5, independently of
+the desktop product version 0.2.5. The announcement contains no credentials,
+workspace paths or tool schemas. Read the [assistant guide](AssistantMCP.md#local-discovery-development-sources-sdk-075).
+
+Production builds retain `BUILD_TESTING=OFF`. The standalone SDK production
+libraries and Windows x64 Release IDE compile successfully from these sources;
+14 inert Python checks, Core/Reader contracts and 27 native-help aliases pass.
+The source/data Gitleaks scan reports no secrets.
+
+Under the owner's explicit isolated-testing exception, the production IDE and
+CLI were run against a synthetic UTF-8 project and a local simulated HTTP model.
+The opt-in `app/scripts/verify_mcp_discovery.py` verified:
+
+- Public, minimal advertisements on both listeners and SDK probes in all four
+  profiles, with the SDK identity matching MCP initialization.
+- Tokenless Free UI/document reads and live-buffer writes, revision checks,
+  explicit saving, editor preferences and invalid-argument rejection.
+- Existing CLI URL calls, headless catalogue and MCP stdio; streamed chat invokes
+  a real IDE tool and receives its result.
+- Missing/invalid token rejection, controlled operation grants, separate editor
+  settings permission, explicit profile restoration and legacy preference migration.
+- CyMCPHub 0.3.3 detection in Free using a configured URL and its own port scan.
+
+The installed Hub 0.3.3 does not identify the protected server without a token;
+SDK 0.7.5 `probe-local-mcp` correctly returns `authentication_required` with the
+public identity. No Hub source or SDK source is modified. Real external provider
+accounts and Linux/macOS are unverified; native fixture/CTest suites were not run.
+The script always creates a separate installation and project; normal builds
+never launch it. The local test folder has no user data and retains the existing
+0.2.5 offline manual, supplemented by the updated assistant guides.
+No GitHub Actions, push, release or installer is part of this update.
+
 ## Unreleased sources — Zig/ZON / 2026-11-20
 
 CyUI is locked to published commit `e8ccec0a96ed820fc46e86059e010efafcef687e`

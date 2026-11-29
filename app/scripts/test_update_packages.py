@@ -24,14 +24,14 @@ class UpdateBuildTests(unittest.TestCase):
         self.info = {'product':'CyCodeIDE', 'repository':'MrMybal/CyCodeIDE', 'version':'0.2.3',
                      'configuration':'Release', 'platform':'windows-x64', 'updates':'ON',
                      'coreRoot':str(self.core), 'executable':str(self.build/'app/Release/CyCodeIDE.exe'),
-                     'helper':str(self.build/'app/Release/CyCodeIDEUpdater.exe')}
+                     'schemaVersion':2, 'appId':'mrmybal.cycodeide', 'updateBackend':'CyInstaller'}
         self.addCleanup(patch.stopall)
         patch.object(package, 'ROOT', self.root).start()
         self.git = patch.object(package, 'git', side_effect=lambda root,*args: 'a'*40 if args[0]=='rev-parse' else '').start()
 
     def write(self):
         (self.build/'ide-distribution-Release.json').write_text(json.dumps(self.info), encoding='utf-8')
-        binaries=['CyCodeIDE.exe','CyCodeIDEUpdater.exe','cycode_cli.exe']
+        binaries=['CyCodeIDE.exe','cycode_cli.exe']
         for name in binaries:
             path=self.build/'app/Release'/name;path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(b'inert executable fixture; never launched')
@@ -43,7 +43,7 @@ class UpdateBuildTests(unittest.TestCase):
     def test_refuses_foreign_or_disabled_build_before_using_its_core(self):
         cases=[('product','CyCode'),('repository','MrMybal/CyCodeReader'),('updates','OFF'),
                ('configuration','Debug'),('version','0.1.7'),('platform','windows-arm64'),
-               ('helper',str(self.build/'app/Release/CyCodeUpdater.exe'))]
+               ('updateBackend','LegacyCore')]
         for key,value in cases:
             with self.subTest(key=key):
                 previous=self.info[key];self.info[key]=value;self.write()
@@ -63,9 +63,22 @@ class UpdateBuildTests(unittest.TestCase):
         with self.assertRaises(ValueError): package.configuration(self.build)
 
 
+    def test_linux_receipt_uses_linux_binary_names_and_layout(self):
+        self.info['platform']='linux-x64';self.info['executable']=str(self.build/'app/CyCodeIDE')
+        for name in ['CyCodeIDE','cycode_cli']:
+            p=self.build/'app'/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'inert Linux fixture')
+        (self.build/'ide-distribution-Release.json').write_text(json.dumps(self.info),'utf-8')
+        record={'metadata':self.info,'sourceDigest':package.distribution_source_digest(self.root),
+                'binaries':{name:package.digest((self.build/'app'/name).read_bytes())for name in ['CyCodeIDE','cycode_cli']}}
+        (self.build/'ide-distribution-Release.receipt.json').write_text(json.dumps(record),'utf-8')
+        version,core,stage=package.configuration(self.build)
+        self.assertEqual(stage,self.build/'app')
+        (stage/'cycode_cli').write_bytes(b'changed binary')
+        with self.assertRaises(ValueError):package.configuration(self.build)
+
     def test_refuses_stale_binary_or_compiler_inputs(self):
         self.write()
-        (self.build/'app/Release/CyCodeIDEUpdater.exe').write_bytes(b'changed helper')
+        (self.build/'app/Release/CyCodeIDE.exe').write_bytes(b'changed application')
         with self.assertRaises(ValueError): package.configuration(self.build)
         self.write()
         (self.root/'app/CMakeLists.txt').write_text('changed build identity',encoding='utf-8')

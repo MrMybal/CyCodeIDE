@@ -1,6 +1,10 @@
 # CyCodeIDE version notes
 
-[README](README.md) · [Français](VERSION.fr.md)
+## CyCodeIDE 0.2.6 · Windows / Linux x64 · 2026-11-29
+
+CyInstaller installations/portables, GitHub mode without a key, SDK 0.7.5 MCP discovery, Zig/ZON colouring and CyDoc 0.2.0 help. See the [release notes](Docs/Releases/v0.2.6.md), [distributions](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6) and [migration guide](Docs/Updates.md).
+
+The entries below are historical. Earlier GitHub release assets may have been removed; use the 0.2.6 distributions above.
 
 ## CyCodeIDE 0.2.5 · Windows x64 · 2026-11-20
 
