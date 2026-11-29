@@ -81,12 +81,12 @@
       {
         "location": "start_menu",
         "name": "{app.name}",
-        "target": "{install_dir}/CyCodeIDE.exe"
+        "target": "{install_dir}/{app.main_executable}"
       },
       {
         "location": "desktop",
         "name": "{app.name}",
-        "target": "{install_dir}/CyCodeIDE.exe",
+        "target": "{install_dir}/{app.main_executable}",
         "option": "desktop_shortcut"
       }
     ]
