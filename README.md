@@ -11,7 +11,7 @@
       <img src="icons/CyCode.png" alt="CyCodeIDE" width="128">
     </td>
     <td width="300" align="right" valign="top">
-      <p><sub>Application license</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
+      <p><sub>Application license</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
       <p><sub>IDE version</sub><br><a href="VERSION.md"><strong>0.2.6</strong></a><br><strong>IN DEVELOPMENT</strong></p>
       <p><a href="https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6"><strong>Download</strong></a><br><sub>Windows / Linux x64 · installer / portable</sub></p>
     </td>
@@ -114,15 +114,15 @@ separate build directories and validation commands.
 
 ## License
 
-**CyCodeIDE uses [GNU GPL v3 only](LICENSE) (`GPL-3.0-only`).**
+**CyCodeIDE’s original source uses the [MIT License](LICENSE) (`MIT`).**
 See [COPYRIGHT](COPYRIGHT). Dependencies retain their own licenses and notices.
 
 ### Native components and interface
 
 | Library · source | License · terms | Use / scope |
 | --- | --- | --- |
-| [CyCode Core](https://github.com/MrMybal/CyCode) | [GPL-3.0-only](https://github.com/MrMybal/CyCode/blob/36c7f630f4888bd0757ed5026f08b9acce1c76f5/LICENSE) | Shared native project services, documents and CLI. |
-| [CyCodeReader editor](https://github.com/MrMybal/CyCodeReader) | [GPL-3.0-only](https://github.com/MrMybal/CyCodeReader/blob/889dd5fd8db8bfabdba4601f5d2a955723c91301/LICENSE) | Shared graphical editor source API 1. |
+| [CyCode Core](https://github.com/MrMybal/CyCode) | [MIT](https://github.com/MrMybal/CyCode/blob/main/LICENSE) | Shared native project services, documents and CLI. |
+| [CyCodeReader editor](https://github.com/MrMybal/CyCodeReader) | [MIT](https://github.com/MrMybal/CyCodeReader/blob/main/LICENSE) | Shared graphical editor source API 1. |
 | [CyUI](https://github.com/MrMybal/CyUI) | [MIT](https://github.com/MrMybal/CyUI/blob/e8ccec0a96ed820fc46e86059e010efafcef687e/LICENSE) | Selected interface, code, comparison and panel modules. |
 | [CyMCPSDK](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/licenses/CyMCPSDK.txt) | Assistant, native tool registry, CLI and MCP. |
 | [CyInstaller](https://github.com/MrMybal/CyInstaller) | [MIT](app/licenses/CyInstaller.txt) | Local engine for setup, GitHub/SHA-256 updates and rollback. |

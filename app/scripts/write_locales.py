@@ -227,7 +227,7 @@ translations = {
     'Workspace, live documents, search, Git, CMake and native plugin commands. MCP sessions use CyMCPSDK jobs and permissions.':"Projet, documents ouverts, recherche, Git, CMake et plugins natifs. Les sessions MCP utilisent les jobs et permissions CyMCPSDK.",
     'Language':'Langue', 'Theme':'Theme', 'Text size':'Taille du texte', 'Save preferences':'Enregistrer les preferences',
     'Save configuration':'Enregistrer la configuration', 'Load configuration':'Charger la configuration', 'Licenses':'Licences',
-    'CyCode: GPL-3.0-only. Copyright (c) 2026 Cyberalien. This program comes without any warranty. See LICENSE and COPYRIGHT.':"CyCode : GPL-3.0-only. Copyright (c) 2026 Cyberalien. Ce programme est fourni sans aucune garantie. Voir LICENSE et COPYRIGHT.",
+    'CyCodeIDE: MIT. Copyright (c) 2026 Cyberalien. Third-party components retain their own licenses. See LICENSE and COPYRIGHT.':"CyCodeIDE : MIT. Copyright (c) 2026 Cyberalien. Les composants tiers conservent leurs propres licences. Voir LICENSE et COPYRIGHT.",
     'CyUI, Dear ImGui, TextEditor, CyMCPSDK and nlohmann/json: MIT. SDL3: zlib.':"CyUI, Dear ImGui, TextEditor, CyMCPSDK et nlohmann/json : MIT. SDL3 : zlib.",
     'Open third-party notices':'Ouvrir les licences des dependances', 'Type a file name...':'Saisissez un nom de fichier...',
     'Unsaved changes':'Modifications non enregistrees', 'Save':'Enregistrer', 'Discard':'Abandonner', 'Cancel':'Annuler',

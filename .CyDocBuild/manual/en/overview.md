@@ -4,7 +4,7 @@ title: CyCodeIDE
 description: Choose a short route from opening a project to editing, searching and building.
 section: Start here
 order: 0
-revision: 5
+revision: 6
 previous: 
 next: quickstart#first-work
 ---
@@ -23,7 +23,7 @@ Use a second application instance for a second workspace. Dockable panels can mo
 
 ## Application licence {#licensing}
 
-CyCodeIDE uses GPL-3.0-only. Its libraries keep their own licences; see [the licence index](doc:licences#licence).
+CyCodeIDE’s original source uses the MIT License. Its libraries keep their own licences; see [the licence index](doc:licences#licence).
 
 ## Choose your next task {#task-guides}
 

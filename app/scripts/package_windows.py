@@ -248,7 +248,7 @@ def main():
     entries=gather(core,stage,app_version,build,output,args.mcp_bundle,args.tools_root,release,installer,product)
     revision=git(ROOT,'rev-parse','HEAD')
     provenance={'product':PRODUCT,'repository':REPOSITORY,'appId':'mrmybal.cycodeide','version':app_version,
-                'updateBackend':'CyInstaller','sourceCommit':revision,'sourceDirty':dirty,'license':'GPL-3.0-only',
+                'updateBackend':'CyInstaller','sourceCommit':revision,'sourceDirty':dirty,'license':'MIT',
                 'dependencies':{name:json.loads((ROOT/'app'/(name+'-source.lock.json')).read_text('utf-8')) for name in ['core','editor','cyui']}}
     provenance['dependencies']['cymcp']=json.loads((core/'app/cymcp-source.lock.json').read_text('utf-8'))
     provenance['dependencies']['cyinstaller']=json.loads((ROOT/'.cyinstaller/engine-source.lock.json').read_text('utf-8'))

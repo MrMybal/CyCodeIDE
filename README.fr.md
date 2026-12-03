@@ -11,7 +11,7 @@
       <img src="icons/CyCode.png" alt="CyCodeIDE" width="128">
     </td>
     <td width="300" align="right" valign="top">
-      <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
+      <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
       <p><sub>Version de l’IDE</sub><br><a href="VERSION.fr.md"><strong>0.2.6</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
       <p><a href="https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6"><strong>Télécharger</strong></a><br><sub>Windows x64 · installateur / portable</sub></p>
     </td>
@@ -120,15 +120,15 @@ les répertoires de compilation séparés et les commandes de validation.
 
 ## Licence
 
-**CyCodeIDE utilise [GNU GPL v3 uniquement](LICENSE) (`GPL-3.0-only`).**
+**Le code propre à CyCodeIDE utilise la [licence MIT](LICENSE) (`MIT`).**
 Voir [COPYRIGHT](COPYRIGHT). Les dépendances conservent leurs licences et notices.
 
 ### Composants natifs et interface
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyCode Core](https://github.com/MrMybal/CyCode) | [GPL-3.0-only](https://github.com/MrMybal/CyCode/blob/36c7f630f4888bd0757ed5026f08b9acce1c76f5/LICENSE) | Services natifs de projet, documents et CLI partagés. |
-| [Éditeur CyCodeReader](https://github.com/MrMybal/CyCodeReader) | [GPL-3.0-only](https://github.com/MrMybal/CyCodeReader/blob/889dd5fd8db8bfabdba4601f5d2a955723c91301/LICENSE) | API source 1 de l’éditeur graphique partagé. |
+| [CyCode Core](https://github.com/MrMybal/CyCode) | [MIT](https://github.com/MrMybal/CyCode/blob/main/LICENSE) | Services natifs de projet, documents et CLI partagés. |
+| [Éditeur CyCodeReader](https://github.com/MrMybal/CyCodeReader) | [MIT](https://github.com/MrMybal/CyCodeReader/blob/main/LICENSE) | API source 1 de l’éditeur graphique partagé. |
 | [CyUI](https://github.com/MrMybal/CyUI) | [MIT](https://github.com/MrMybal/CyUI/blob/e8ccec0a96ed820fc46e86059e010efafcef687e/LICENSE) | Modules sélectionnés d’interface, code, comparaison et panneaux. |
 | [CyMCPSDK](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/licenses/CyMCPSDK.txt) | Assistant, registre natif d’outils, CLI et MCP. |
 | [CyInstaller](https://github.com/MrMybal/CyInstaller) | [MIT](app/licenses/CyInstaller.txt) | Moteur local pour setup, mises à jour GitHub/SHA-256 et retour arrière. |

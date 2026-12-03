@@ -259,6 +259,7 @@ add_custom_command(TARGET CyCode POST_BUILD
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/stage_runtime.py"
     --core "${CYCODE_CORE_ROOT}" --ide "${CYCODE_ROOT}" --destination "$<TARGET_FILE_DIR:CyCode>"
     --cli "$<TARGET_FILE:${_cycode_cli_target}>" --host-executable "$<TARGET_FILE_NAME:CyCode>"
+    --editor-source "${CYCODE_EDITOR_ROOT}"
     --sdk-source "${CYCODE_CYMCP_SOURCE}" --cyui-source "${CYUI_DIR}" ${_cycode_update_stage_args}
   VERBATIM)
 add_dependencies(CyCode ${_cycode_cli_target})

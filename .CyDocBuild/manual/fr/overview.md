@@ -4,7 +4,7 @@ title: CyCodeIDE
 description: Choisir un parcours court pour ouvrir un projet, éditer, rechercher et compiler.
 section: Bien démarrer
 order: 0
-sourceRevision: 5
+sourceRevision: 6
 previous: 
 next: quickstart#first-work
 ---
@@ -23,7 +23,7 @@ Utilisez une seconde instance pour un autre espace de travail. Les panneaux dét
 
 ## Licence de l’application {#licensing}
 
-CyCodeIDE utilise GPL-3.0-only. Ses bibliothèques conservent leurs licences ; voir [l’index des licences](doc:licences#licence).
+Le code propre à CyCodeIDE utilise la licence MIT. Ses bibliothèques conservent leurs licences ; voir [l’index des licences](doc:licences#licence).
 
 ## Choisir la suite {#task-guides}
 

@@ -1207,9 +1207,9 @@
     "en": "Licenses",
     "fr": "Licences"
   },
-  "CyCode: GPL-3.0-only. Copyright (c) 2026 Cyberalien. This program comes without any warranty. See LICENSE and COPYRIGHT.": {
-    "en": "CyCode: GPL-3.0-only. Copyright (c) 2026 Cyberalien. This program comes without any warranty. See LICENSE and COPYRIGHT.",
-    "fr": "CyCode : GPL-3.0-only. Copyright (c) 2026 Cyberalien. Ce programme est fourni sans aucune garantie. Voir LICENSE et COPYRIGHT."
+  "CyCodeIDE: MIT. Copyright (c) 2026 Cyberalien. Third-party components retain their own licenses. See LICENSE and COPYRIGHT.": {
+    "en": "CyCodeIDE: MIT. Copyright (c) 2026 Cyberalien. Third-party components retain their own licenses. See LICENSE and COPYRIGHT.",
+    "fr": "CyCodeIDE : MIT. Copyright (c) 2026 Cyberalien. Les composants tiers conservent leurs propres licences. Voir LICENSE et COPYRIGHT."
   },
   "CyUI, Dear ImGui, TextEditor, CyMCPSDK and nlohmann/json: MIT. SDL3: zlib.": {
     "en": "CyUI, Dear ImGui, TextEditor, CyMCPSDK and nlohmann/json: MIT. SDL3: zlib.",

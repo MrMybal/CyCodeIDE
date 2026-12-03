@@ -6,16 +6,16 @@ copies with the distribution. The source dependencies remain separate products:
 
 | Component | License | Source selection |
 |---|---|---|
-| CyCode Core | GPL-3.0-only | https://github.com/MrMybal/CyCode ; `core-source.lock.json` |
-| CyCodeReader shared graphical editor | GPL-3.0-only | https://github.com/MrMybal/CyCodeReader ; `editor-source.lock.json`, source API 1 |
+| CyCode Core | MIT | https://github.com/MrMybal/CyCode ; `core-source.lock.json` |
+| CyCodeReader shared graphical editor | MIT | https://github.com/MrMybal/CyCodeReader ; `editor-source.lock.json`, source API 1 |
 | CyUI Code/CodeEditor and paged code widgets | MIT | https://github.com/MrMybal/CyUI ; `cyui-source.lock.json`, local `licenses/CyUI.txt` |
 
 Les notices de l'interface et du Core sont distribuées ensemble. Les composants
 conservent les licences indiquées ; leurs verrous de sources fixent les révisions.
 
 
-CyCode's original source is licensed under [GNU GPL v3 only](../LICENSE)
-(`GPL-3.0-only`), Copyright (c) 2026 Cyberalien. See [COPYRIGHT](../COPYRIGHT).
+CyCodeIDE's original source is licensed under the [MIT License](../LICENSE)
+(`MIT`), Copyright (c) 2026 Cyberalien. See [COPYRIGHT](../COPYRIGHT).
 Dependencies retain their original licenses. Copies are in licenses/ or the
 corresponding runtime package, as detailed below.
 
@@ -69,7 +69,7 @@ CyMCPSDK is compiled from source. No CyToolsCore package, Python MCP server or t
 
 CyUI's repository is currently private; its GitHub license link requires repository
 access. The MIT license is also included locally so reading it does not require
-GitHub access. CyUI retains its MIT license within the GPL-licensed application.
+GitHub access. CyUI retains its MIT license within the application.
 
 Historical distribution: the Windows 0.2.0 archive contained the IDE/CLI, documentation, notices and the
 locked ripgrep executable under tools/, with its three upstream notices. It does
@@ -131,7 +131,7 @@ runtime modules are distributed; no Three.js runtime is included.
 
 Windows packages include app-local Microsoft Visual C++ runtime DLLs from the
 Visual Studio toolchain. These Microsoft redistributables retain their separate
-Microsoft terms and are not covered by CyCode’s GPL license. The update helper
+Microsoft terms and are not covered by CyCodeIDE’s MIT license. The update helper
 stages verified copies of the same runtime.
 
 ## Portable interface resources

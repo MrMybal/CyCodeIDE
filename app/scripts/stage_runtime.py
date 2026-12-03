@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 import hashlib
 
-def stage(core, ide, destination, cli, host_executable, *, sdk_source=None, cyui_source=None):
+def stage(core, ide, destination, cli, host_executable, *, sdk_source=None, cyui_source=None, editor_source=None):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+', host_executable):
         raise ValueError('Host executable must be a single distribution filename')
     destination = destination.resolve()
@@ -66,6 +66,10 @@ def stage(core, ide, destination, cli, host_executable, *, sdk_source=None, cyui
                     key=relative.as_posix().casefold()
                     target=owned.setdefault(key,relative)
                     copy(source,Path('app')/folder/target)
+    # Keep the actual source licences with each linked component.
+    copy(core/'LICENSE',Path('app/licenses/CyCodeCore.txt'))
+    if editor_source:
+        copy(editor_source/'LICENSE',Path('app/licenses/CyCodeReader.txt'))
     if sdk_source:
         copy(sdk_source/'THIRD_PARTY_NOTICES.md',Path('app/licenses/CyMCPSDK-NOTICES.md'))
         copy(sdk_source/'third_party/curl/COPYING',Path('app/licenses/curl.txt'))
@@ -114,10 +118,11 @@ if __name__ == '__main__':
         parser.add_argument('--'+name, required=True, type=Path)
     parser.add_argument('--host-executable',required=True)
     parser.add_argument('--sdk-source',type=Path)
+    parser.add_argument('--editor-source',type=Path)
     parser.add_argument('--cyui-source',type=Path)
     parser.add_argument('--update-build-info',type=Path)
     args = parser.parse_args()
     stage(args.core, args.ide, args.destination, args.cli, args.host_executable,
-          sdk_source=args.sdk_source,cyui_source=args.cyui_source)
+          sdk_source=args.sdk_source,cyui_source=args.cyui_source,editor_source=args.editor_source)
     if args.update_build_info:
         record_distribution(args.ide,args.update_build_info)
