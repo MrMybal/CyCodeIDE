@@ -1,6 +1,6 @@
 # CyCodeIDE release authoring
 
-The permanent ID is `mrmybal.cycodeide`; release repository `MrMybal/CyCodeIDE` remains public. CyInstaller 0.1.0 is pinned to `410d520f2f7298f61f8046b27d1e7ce0f338a37a`. `engine-assets.lock.json` records the official Windows/Linux engine archive SHA-256 values. Verify an archive before executing it, and keep both engine binaries with their provenance record.
+The permanent ID is `mrmybal.cycodeide`; release repository `MrMybal/CyCodeIDE` remains public. CyInstaller 0.1.1 is pinned to `6026757a0f239acae66dffa23233177b0d38a8c7` and built locally with native tests disabled. `engine-assets.lock.json` retains the historical 0.1.0 download checksums; it is not the engine selected for this release. The compiled engine-build.json records both current binary hashes. Verify an archive before executing it, and keep both engine binaries with their provenance record.
 
 The active manifest explicitly selects `signing.mode: github`. It needs no key, `--key`, signing workflow or external verifier. Do not call a hash check a publisher signature. Never downgrade an existing Ed25519/root-authority installation through an ordinary update. Earlier public CyCodeIDE packages use a different updater and need the documented first migration.
 

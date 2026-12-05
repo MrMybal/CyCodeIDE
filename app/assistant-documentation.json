@@ -1,0 +1,80 @@
+{
+  "format": "cycode-documentation-index/1",
+  "entries": [
+    {
+      "id": "ai-guide",
+      "title": "CyCodeIDE AI guide",
+      "kind": "ai",
+      "uri": "cycodeide://documentation/ai-guide",
+      "format": "markdown",
+      "language": "en",
+      "version": "0.2.7",
+      "file": "Documentation/DocAI.md",
+      "mimeType": "text/markdown"
+    },
+    {
+      "id": "assistant-en",
+      "title": "CyCodeIDE assistant and MCP",
+      "kind": "app",
+      "uri": "cycodeide://documentation/assistant/en",
+      "format": "markdown",
+      "language": "en",
+      "version": "0.2.7",
+      "file": "Docs/AssistantMCP.md",
+      "mimeType": "text/markdown"
+    },
+    {
+      "id": "assistant-fr",
+      "title": "Assistant et MCP dans CyCodeIDE",
+      "kind": "app",
+      "uri": "cycodeide://documentation/assistant/fr",
+      "format": "markdown",
+      "language": "fr",
+      "version": "0.2.7",
+      "file": "Docs/AssistantMCP.fr.md",
+      "mimeType": "text/markdown"
+    },
+    {
+      "id": "manual-en",
+      "title": "CyCodeIDE complete manual",
+      "kind": "app",
+      "uri": "https://github.com/MrMybal/CyCodeIDE/blob/main/Docs/Manual.md",
+      "format": "cydoc",
+      "language": "en",
+      "version": "0.2.7"
+    },
+    {
+      "id": "manual-fr",
+      "title": "Manuel complet CyCodeIDE",
+      "kind": "app",
+      "uri": "https://github.com/MrMybal/CyCodeIDE/blob/main/Docs/Manual.fr.md",
+      "format": "cydoc",
+      "language": "fr",
+      "version": "0.2.7"
+    },
+    {
+      "id": "manual-text-en",
+      "title": "CyCodeIDE complete manual text (en)",
+      "kind": "app",
+      "uri": "cycodeide://documentation/manual-text/en",
+      "format": "markdown",
+      "language": "en",
+      "version": "0.2.7",
+      "mimeType": "text/markdown",
+      "file": "Documentation/DocData/agent-manual-en.md",
+      "maximumBytes": 8388608
+    },
+    {
+      "id": "manual-text-fr",
+      "title": "CyCodeIDE complete manual text (fr)",
+      "kind": "app",
+      "uri": "cycodeide://documentation/manual-text/fr",
+      "format": "markdown",
+      "language": "fr",
+      "version": "0.2.7",
+      "mimeType": "text/markdown",
+      "file": "Documentation/DocData/agent-manual-fr.md",
+      "maximumBytes": 8388608
+    }
+  ]
+}

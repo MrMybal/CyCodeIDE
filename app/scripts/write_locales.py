@@ -2,6 +2,10 @@
 import json
 from pathlib import Path
 translations = {
+    "Embedded Code Mode":"Code Mode embarqué",
+    "Documentation on demand":"Documentation à la demande",
+    "Documentation index (empty: bundled)":"Index documentaire (vide : fourni)",
+    "Code Mode is not compiled in this build.":"Code Mode non compilé dans cette version.",
     "Indexing files...": "Indexation des fichiers...",
     "Updates are unavailable in this development build.": "Les mises à jour sont indisponibles dans cette version de développement.",
     'Run':'Executer',

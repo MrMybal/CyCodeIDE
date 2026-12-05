@@ -10,8 +10,8 @@ copies with the distribution. The source dependencies remain separate products:
 | CyCodeReader shared graphical editor | MIT | https://github.com/MrMybal/CyCodeReader ; `editor-source.lock.json`, source API 1 |
 | CyUI Code/CodeEditor and paged code widgets | MIT | https://github.com/MrMybal/CyUI ; `cyui-source.lock.json`, local `licenses/CyUI.txt` |
 
-Les notices de l'interface et du Core sont distribuées ensemble. Les composants
-conservent les licences indiquées ; leurs verrous de sources fixent les révisions.
+Les notices de l'interface et du Core sont distribuÃ©es ensemble. Les composants
+conservent les licences indiquÃ©es ; leurs verrous de sources fixent les rÃ©visions.
 
 
 CyCodeIDE's original source is licensed under the [MIT License](../LICENSE)
@@ -41,7 +41,7 @@ corresponding runtime package, as detailed below.
 | Eclipse JDT LS | EPL-2.0 and included component terms | https://github.com/eclipse-jdtls/eclipse.jdt.ls |
 | SDL3 | zlib | https://github.com/libsdl-org/SDL |
 | nlohmann/json | MIT | https://github.com/nlohmann/json |
-| CyMCPSDK 0.7.5 | MIT | https://github.com/MrMybal/CyMCPSDK ; exact source revision supplied by the Core lock; native Core/Platform/Http/MCP/AI/ChatUI modules |
+| CyMCPSDK 0.8.0 | MIT | https://github.com/MrMybal/CyMCPSDK ; exact source revision supplied by the Core lock; native Core/Platform/Http/MCP/AI/ChatUI modules |
 | ripgrep | MIT / Unlicense | https://github.com/BurntSushi/ripgrep |
 | libvterm | MIT | https://www.leonerd.org.uk/code/libvterm/ |
 | CodeLLDB | MIT | https://github.com/vadimcn/codelldb |
@@ -131,7 +131,7 @@ runtime modules are distributed; no Three.js runtime is included.
 
 Windows packages include app-local Microsoft Visual C++ runtime DLLs from the
 Visual Studio toolchain. These Microsoft redistributables retain their separate
-Microsoft terms and are not covered by CyCodeIDE’s MIT license. The update helper
+Microsoft terms and are not covered by CyCodeIDEâ€™s MIT license. The update helper
 stages verified copies of the same runtime.
 
 ## Portable interface resources
@@ -149,7 +149,7 @@ does not redistribute Microsoft's Windows Segoe fonts. CyUI itself is unchanged.
 
 ## Native automation and legacy-job compatibility
 
-CyMCPSDK 0.7.5 is MIT, revision 35d2d4fd85982d3d0ba278594e85fa37f325b4f2.
+CyMCPSDK 0.8.0 is MIT, revision 721df76c33e49d7d7b05bb55dc388e2b2207184b.
 The original SDK license is retained in app/licenses/CyMCPSDK.txt. The SDK's
 cpp-httplib and PicoSHA2 notices are retained alongside the JSON and CyUI notices.
 HTTP clients use libcurl; its curl license is retained in app/licenses/curl.txt.
@@ -166,6 +166,8 @@ wheels are distributed. Linux compatibility commands use an installed Python 3 i
 
 ## CyInstaller
 
-Managed installation and update process integration targets CyInstaller 0.1.0
-`410d520f2f7298f61f8046b27d1e7ce0f338a37a` (MIT; app/licenses/CyInstaller.txt).
+Managed installation and update process integration targets CyInstaller 0.1.1
+`6026757a0f239acae66dffa23233177b0d38a8c7` (MIT; app/licenses/CyInstaller.txt).
 Its separately built engine owns release verification, transactions and rollback.
+
+Embedded Code Mode uses QuickJS-NG 0.18.0, revision d7215b0ad3fc2c562e8317fd9bca058fd4863804 (MIT; licenses/QuickJS-NG.txt). CyInsightLib uses the SDK pinned shared runtime bc844721f2c1be0d037cc506be4f7d0d921329a4 (MIT; licenses/CyInsightLib.txt). No JavaScript CLI is distributed.

@@ -20,6 +20,10 @@ PRODUCT = 'CyCodeIDE'
 REPOSITORY = 'MrMybal/CyCodeIDE'
 
 
+def package_path(name, release, product):
+    return name in {'CyInsightLib.dll','libCyInsightLib.so'} or release.package_path(name,product=product)
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -68,7 +72,7 @@ def gather(core, stage, app_version, build, output, mcp_bundle, tools_root, rele
 
     def include(source, name):
         source = Path(source)
-        if not source.is_file() or source.is_symlink() or not (release.package_path(name, product=product) or (not windows and name in {'CyCodeIDE','cycode_cli'})):
+        if not source.is_file() or source.is_symlink() or not (package_path(name, release, product) or (not windows and name in {'CyCodeIDE','cycode_cli'})):
             raise ValueError('Missing, redirected or unsafe package file: '+name)
         data = source.read_bytes()
         if name in entries and entries[name] != data:
@@ -84,7 +88,7 @@ def gather(core, stage, app_version, build, output, mcp_bundle, tools_root, rele
         include(ROOT/name, name)
     # Keep the distributed README/version links useful offline; historical
     # extraction evidence remains linked to the exact corresponding source.
-    for name in ['Manual.md', 'Manual.fr.md', 'Updates.md', 'Updates.fr.md', 'Releases/v0.2.3.md', 'Releases/v0.2.3.fr.md', 'Releases/v0.2.4.md', 'Releases/v0.2.4.fr.md', 'Releases/v0.2.5.md', 'Releases/v0.2.5.fr.md', 'Releases/v0.2.6.md', 'Releases/v0.2.6.fr.md', 'AssistantMCP.md', 'AssistantMCP.fr.md', 'SyntaxLanguages.md']:
+    for name in ['Manual.md', 'Manual.fr.md', 'Updates.md', 'Updates.fr.md', 'Releases/v0.2.3.md', 'Releases/v0.2.3.fr.md', 'Releases/v0.2.4.md', 'Releases/v0.2.4.fr.md', 'Releases/v0.2.5.md', 'Releases/v0.2.5.fr.md', 'Releases/v0.2.6.md', 'Releases/v0.2.6.fr.md', 'Releases/v0.2.7.md', 'Releases/v0.2.7.fr.md', 'AssistantMCP.md', 'AssistantMCP.fr.md', 'SyntaxLanguages.md']:
         include(ROOT/'Docs'/name, 'app/Docs/'+name)
         if name.startswith('AssistantMCP'):
             entries['app/Docs/'+name] = entries['app/Docs/'+name].replace(b'](../VERSION', b'](../../VERSION')
@@ -120,6 +124,10 @@ def gather(core, stage, app_version, build, output, mcp_bundle, tools_root, rele
         include(stage/'app'/name, 'app/'+name)
     for name in ['core_host.py', 'manager-runtime.lock.json', 'runtime-tools.lock.json']:
         include(core/'app'/name, 'app/'+name)
+    include(stage/'app/assistant-documentation.json','app/assistant-documentation.json')
+    for library in stage.iterdir():
+        if library.is_file() and ('insight' in library.name.lower()) and library.suffix in {'.dll','.so','.dylib'}:
+            include(library,library.name)
     for name in ['core-source.lock.json', 'editor-source.lock.json', 'cyui-source.lock.json']:
         include(ROOT/'app'/name, 'app/'+name)
     for folder in ['locales', 'licenses', 'resources/fonts', 'Documentation']:
@@ -185,7 +193,7 @@ def validate_entries(entries, release, product):
     if not required <= entries.keys():raise ValueError('Incomplete application payload')
     unique=set()
     for name,data in entries.items():
-        if not (release.package_path(name,product=product) or (linux and name in {'CyCodeIDE','cycode_cli'})) or name.lower() in unique:
+        if not (package_path(name,release,product) or (linux and name in {'CyCodeIDE','cycode_cli'})) or name.lower() in unique:
             raise ValueError('Unsafe or duplicate payload path: '+name)
         if name in {'manifest.json','CyCodeIDEUpdater.exe'} or name.startswith(('_cyinstall/','data/','runtime/')):
             raise ValueError('The payload must not contain an updater, receipt or user state')

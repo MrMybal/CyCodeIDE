@@ -1,11 +1,27 @@
 #include "cycode/IdeAutomation.h"
 #include "cycode/McpAccess.h"
 #include <cycode/AtomicFile.h>
+#include <cycode/Paths.h>
 #include <cycode/NativeFileLease.h>
 #include <algorithm>
 #include <fstream>
+#include <cymcp/insight.hpp>
 
 namespace cycode {
+namespace {
+std::string documentationUri(const std::filesystem::path& file) {
+    const auto text=pathUtf8(std::filesystem::absolute(file).lexically_normal());
+    std::string uri="file://";if(text.empty() || text.front()!='/')uri+='/';
+    constexpr char hex[]="0123456789ABCDEF";
+    for(unsigned char c:text) {
+        if(c=='\\')c='/';
+        if((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='/'||c==':'||c=='-'||c=='_'||c=='.'||c=='~')uri+=char(c);
+        else{uri+='%';uri+=hex[c>>4];uri+=hex[c&15];}
+    }
+    return uri;
+}
+}
+
 struct IdeAutomation::Impl {
     struct Request {
         std::string method;
@@ -20,6 +36,8 @@ struct IdeAutomation::Impl {
     std::unique_ptr<NativeFileLease> slotLease;
     std::unique_ptr<automation::Host> host;
     std::unique_ptr<cymcp::McpServer> mcp;
+    std::shared_ptr<cymcp::Registry> assistantTools;
+    std::atomic_uint64_t chatRequest{0};
     std::unique_ptr<cymcp::LocalHttpServer> reader, editor;
     Json connection;
     bool published=false;
@@ -77,6 +95,19 @@ IdeAutomation::IdeAutomation(const std::filesystem::path& nativeDescriptor,
     runtime.history=selected/"conversations";
     automation::Options options;options.state=selected/"jobs";options.catalogue=catalogue;
     options.profile="compact";
+#ifdef CYMCP_HAS_CODE_MODE
+    options.codeMode=preferences.value("codeMode",true);
+#endif
+    const bool documentation=preferences.value("documentation",true);
+    if(documentation) {
+        const auto configured=preferences.value("documentationIndex",std::string{});
+        automation::configureDocumentation(options,configured.empty()
+            ? catalogue.parent_path()/"assistant-documentation.json" : utf8Path(configured));
+        if(configured.empty())for(auto& link:options.gateway.documentation)
+            if(link.format=="cydoc")link.uri=documentationUri(catalogue.parent_path()/"Documentation/Documentation.html")+"#/"+link.language+"/overview";
+    }
+    options.codeModeOptions.workers=1; // UI effects are serialized by the application's queue.
+
     options.localAccessProfile=mcpAccessProfile(preferences);
     const auto access=cymcp::local_access_settings(options.localAccessProfile);
     const auto enabled=preferences.value("enabled",true);
@@ -101,6 +132,35 @@ IdeAutomation::IdeAutomation(const std::filesystem::path& nativeDescriptor,
     runtime.host->addPrincipal("ide-read",{});
     permissions(false,false);
     runtime.mcp=runtime.host->mcpServer("CyCodeIDE");
+    runtime.assistantTools=std::make_shared<cymcp::Registry>(cymcp::Policy::allow_all());
+    // Core owns the categorized gateway and retained results. Chat forwards through
+    // its in-process MCP adapter, preserving the original principal/cancellation.
+    runtime.mcp->handle({{"jsonrpc","2.0"},{"id","chat-init"},{"method","initialize"},
+        {"params",{{"protocolVersion","2025-11-25"},{"capabilities",Json::object()},
+        {"clientInfo",{{"name","CyCodeIDE chat"},{"version",CYCODE_IDE_VERSION}}}}}});
+    const auto tools=runtime.mcp->handle({{"jsonrpc","2.0"},{"id","chat-schema"},{"method","tools/list"}}).at("result").at("tools");
+    for(const auto& definition:tools) {
+        cymcp::Operation op;
+        op.name=definition.at("name");op.description=definition.value("description",std::string{});
+        op.input_schema=definition.at("inputSchema");
+        op.output_schema=definition.value("outputSchema",Json::object());
+        op.read_only=definition.value("annotations",Json::object()).value("readOnlyHint",false);
+        op.handler=[this,name=op.name](const Json& args,const cymcp::CallContext& actor)->Json {
+            CYMCP_INSIGHT_SCOPE("CyCodeIDE.Assistant/ToolCall");
+            actor.cancellation.check();
+            auto reply=impl_->mcp->handle({{"jsonrpc","2.0"},{"id",++impl_->chatRequest},
+                {"method","tools/call"},{"params",{{"name",name},{"arguments",args}}}},actor);
+            if(reply.contains("error"))throw cymcp::Error("McpError","The Core MCP adapter rejected the request");
+            const auto& result=reply.at("result");
+            if(result.value("isError",false)) {
+                const auto failure=Json::parse(result.at("content").at(0).at("text").get<std::string>());
+                throw cymcp::Error(failure.value("code","ToolError"),failure.value("message","The operation failed"));
+            }
+            return result.contains("structuredContent")?result.at("structuredContent"):
+                Json::parse(result.at("content").at(0).at("text").get<std::string>());
+        };
+        runtime.assistantTools->add(std::move(op));
+    }
     auto endpoint=[this](const std::string& role){
         return [this,role](const Json& input,const cymcp::CallContext& incoming)->Json {
             auto actor=incoming;actor.principal=role;
@@ -148,7 +208,8 @@ IdeAutomation::IdeAutomation(const std::filesystem::path& nativeDescriptor,
         {"url",url(read,"/v1")},{"readUrl",url(read,"/v1")},{"editUrl",url(edit,"/v1")},
         {"mcpReadUrl",url(read,"/mcp")},{"mcpEditUrl",url(edit,"/mcp")},{"readToken",readToken},{"editToken",editToken},
         {"localAccessProfile",mcpAccessProfileId(options.localAccessProfile)},{"enabled",enabled},
-        {"requireToken",access.require_token},{"controlOperations",access.control_operations}};
+        {"requireToken",access.require_token},{"controlOperations",access.control_operations},
+        {"codeMode",options.codeMode},{"documentation",documentation}};
     AtomicFileOptions privateFile;privateFile.access=AtomicAccess::PrivateUser;
     writeFileAtomic(descriptor,runtime.connection.dump(2),privateFile);
     runtime.published=true;
@@ -169,7 +230,7 @@ void IdeAutomation::drain(const std::function<Json(const std::string&,const Json
         catch(...){request->result.set_exception(std::current_exception());}
     }
 }
-std::shared_ptr<cymcp::Registry> IdeAutomation::registry() const{return impl_->host->registry();}
+std::shared_ptr<cymcp::Registry> IdeAutomation::registry() const{return impl_->assistantTools;}
 std::shared_ptr<cymcp::ResourceRegistry> IdeAutomation::resources() const{return impl_->host->resources();}
 Json IdeAutomation::descriptor() const{return impl_->connection;}
 const std::filesystem::path& IdeAutomation::historyDirectory() const{return impl_->history;}

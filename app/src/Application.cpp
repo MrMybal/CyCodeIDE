@@ -2576,6 +2576,18 @@ void Application::mcpAccessControls() {
         }
         ImGui::EndCombo();
     }
+    bool codeMode=preferences.value("codeMode",true),documentation=preferences.value("documentation",true);
+#ifdef CYMCP_HAS_CODE_MODE
+    if(ImGui::Checkbox(tr("Embedded Code Mode"),&codeMode)){preferences["codeMode"]=codeMode;restart=true;}
+#else
+    ImGui::TextDisabled("%s",tr("Code Mode is not compiled in this build."));
+#endif
+    if(ImGui::Checkbox(tr("Documentation on demand"),&documentation)){preferences["documentation"]=documentation;restart=true;}
+    std::string index=preferences.value("documentationIndex",std::string{});
+    ImGui::SetNextItemWidth(-1);
+    if(ImGui::InputText(tr("Documentation index (empty: bundled)"),&index,ImGuiInputTextFlags_EnterReturnsTrue)) {
+        preferences["documentationIndex"]=index;restart=true;
+    }
     bool controlled=true;
     try{controlled=cymcp::local_access_settings(mcpAccessProfile(preferences)).control_operations;}catch(...){}
     if(controlled) {

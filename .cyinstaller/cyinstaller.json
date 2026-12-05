@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/MrMybal/CyInstaller/410d520f2f7298f61f8046b27d1e7ce0f338a37a/schema/cyinstaller.schema.json",
+  "$schema": "https://raw.githubusercontent.com/MrMybal/CyInstaller/6026757a0f239acae66dffa23233177b0d38a8c7/schema/cyinstaller.schema.json",
   "schema_version": 1,
   "app": {
     "id": "mrmybal.cycodeide",

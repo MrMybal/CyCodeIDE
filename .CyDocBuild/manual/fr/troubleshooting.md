@@ -33,3 +33,8 @@ La coloration Zig/ZON n’installe ni ZLS, ni compilateur, ni analyse sémantiqu
 ## Signaler un problème utile {#report}
 
 Notez version, type de projet, outil choisi, erreur exacte et étapes courtes de reproduction. Retirez jetons, descripteurs privés et sources confidentielles avant de partager le signalement.
+
+
+## Installation et mises à jour {#updates}
+
+En cas d’échec, gardez les journaux et vérifiez la version et le dossier enregistrés. Une vérification annulée ou en erreur ne signifie pas que l’application est à jour. Utilisez le [parcours CyInstaller](doc:cyinstaller#updates) et conservez vos données avant toute réparation.

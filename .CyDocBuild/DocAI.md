@@ -7,3 +7,5 @@ process does not share unsaved buffers. Discover capabilities and argument schem
 rather than assuming compiler availability. Preserve revisions, preview changes,
 apply and save explicitly. Never expose private descriptors or credentials.
 Documentation verification histories and authoring notes stay in .CyDocBuild/internal/.
+
+Use cy_tools_search(view="categories") before requesting individual schemas. Discover documentation with view="documentation"; read only explicit resources. Use SDK retained-result grep cursors rather than replaying writes. Embedded cy_tools_execute is available when Code Mode is enabled; return minimal useful data and preserve cancellation.

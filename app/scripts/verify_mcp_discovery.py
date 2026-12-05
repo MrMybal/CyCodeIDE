@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import threading
+import concurrent.futures
 import time
 import urllib.request
 import urllib.error
@@ -27,19 +28,20 @@ def main():
     source = args.installation.resolve()
     if output.is_relative_to(source) or source.is_relative_to(output):
         raise RuntimeError('Keep the isolated output separate from the source installation')
-    for name in ('CyCodeIDE.exe', 'cycode_cli.exe', 'app/CyTool.json'):
+    suffix='.exe' if os.name=='nt' else ''
+    for name in ('CyCodeIDE'+suffix, 'cycode_cli'+suffix, 'app/CyTool.json'):
         if not (source/name).is_file(): raise RuntimeError('Missing production payload; do not retry or relocate a removed binary')
     output.mkdir(parents=True)
     stage = output/'installation'; stage.mkdir()
     for name in ('app', 'icons', 'tools', 'extensions'):
         if (source/name).is_dir(): shutil.copytree(source/name, stage/name)
     for file in source.iterdir():
-        if file.is_file() and file.suffix.lower() in ('.exe', '.dll'):
-            shutil.copyfile(file, stage/file.name)
+        if file.is_file() and (file.suffix.lower() in ('.exe', '.dll', '.so') or file.name in ('CyCodeIDE','cycode_cli')):
+            shutil.copy2(file, stage/file.name)
     project = output/'project'; project.mkdir()
     (project/'sample.txt').write_text('// café 👋\nint answer = 1;\n', encoding='utf-8')
     original = (project/'sample.txt').read_text('utf-8')
-    gui, cli = stage/'CyCodeIDE.exe', stage/'cycode_cli.exe'
+    gui, cli = stage/('CyCodeIDE'+suffix), stage/('cycode_cli'+suffix)
     # Local fixture checks must not inherit provider credentials from the user.
     child_env={key:value for key,value in os.environ.items()
                if 'API_KEY' not in key.upper() and not key.upper().endswith('_TOKEN')}
@@ -93,7 +95,7 @@ def main():
         config={'connect':False}
         if chat: config={'provider':'openai-compatible','baseUrl':base,'model':'fixture','edit':True,'prompt':'Open sample.txt using the IDE tool.'}
         log=(output/(name+'.log')).open('w',encoding='utf-8')
-        process=subprocess.Popen([str(gui),'--workspace',str(project),'--disable-plugins','--test-hidden','--test-frames',str(max(frames,1000000)),'--test-complete-file',str(report.with_suffix('.complete')),'--test-assistant',json.dumps(config),'--test-report',str(report)],cwd=stage,stdout=log,stderr=subprocess.STDOUT,env=child_env)
+        process=subprocess.Popen([str(gui),'--workspace',str(project),'--disable-plugins','--test-hidden','--test-frames',str(max(frames,1000000)),'--test-complete-file',str(report.with_suffix('.complete')),'--test-assistant',json.dumps(config),'--test-report',str(report)],cwd=stage,stdout=log,stderr=subprocess.STDOUT,env=dict(child_env,CYCODE_IDE_TRACE_FILE=str(output/(name+'.cytrace'))))
         processes.append(process)
         deadline=time.monotonic()+90
         while time.monotonic()<deadline:
@@ -109,6 +111,9 @@ def main():
         report.with_suffix('.complete').touch()
         process.wait(timeout=120);log.close()
         assert process.returncode==0, 'Owned GUI failed'
+        capture=(output/(report.stem+'.cytrace')).read_bytes()
+        assert b'CyMCP.' in capture
+        assert all(marker not in capture for marker in (str(project).encode(),b'sample.txt',b'PRIVATE_TRACE_SENTINEL_cyide080',b'cycodeide://documentation/ai-guide'))
         state=json.loads(report.read_text('utf-8'))
         assert state['automation']['localAccessProfile']==profile
         assert not state['automation']['error']
@@ -130,7 +135,7 @@ def main():
         value,headers=http(url,{'jsonrpc':'2.0','id':1,'method':method,'params':params or {}},token,sessions.get(key))
         if method=='initialize':
             assert 'result' in value
-            assert value['result']['serverInfo']=={'name':'CyCodeIDE','version':'0.7.5'}
+            assert value['result']['serverInfo']=={'name':'CyCodeIDE','version':'0.8.0'}
             if headers.get('Mcp-Session-Id'):sessions[key]=headers['Mcp-Session-Id']
         return value
     def invoke(endpoint,name,arguments=None,token=None,editing=False):
@@ -149,7 +154,7 @@ def main():
             url=endpoint[key];origin=url.removesuffix('/mcp')
             value,headers=http(origin+'/.well-known/cymcp')
             assert set(value)=={'name','version','protocol','path','requiresToken'}
-            assert value=={'name':'CyCodeIDE','version':'0.7.5','protocol':'mcp','path':'/mcp','requiresToken':requires_token}
+            assert value=={'name':'CyCodeIDE','version':'0.8.0','protocol':'mcp','path':'/mcp','requiresToken':requires_token}
             assert headers.get('Cache-Control')=='no-store'
             for private in (endpoint.get('readToken'),endpoint.get('editToken'),str(project)):
                 if private:assert private not in json.dumps(value)
@@ -157,7 +162,7 @@ def main():
                 found=json.loads(command([executable,'--sdk','probe-local-mcp',url,'--timeout','2']))
                 (output/('probe-'+executable.stem+'-'+url.split(':')[-1].split('/')[0]+'.json')).write_text(json.dumps(found,indent=2)+'\n',encoding='utf-8')
                 assert found['status']==('authentication_required' if requires_token else 'active'), {key:found.get(key) for key in ('status','error','name','version')}
-                assert found['name']=='CyCodeIDE' and found['version']=='0.7.5'
+                assert found['name']=='CyCodeIDE' and found['version']=='0.8.0'
                 if requires_token:assert found['advertised']
             # Existing /v1 authentication stays intact.
             if requires_token:
@@ -166,6 +171,54 @@ def main():
                 else:raise AssertionError('/v1 lost its token protection')
             else:
                 _,headers=http(endpoint['readUrl'],{'id':1,'method':'Describe','params':{}})
+    def gateway_checks(endpoint, code_mode):
+        tools=rpc(endpoint,'tools/list')['result']['tools']
+        names={row['name'] for row in tools}
+        assert len(names)==(6 if code_mode else 5) and ('cy_tools_execute' in names)==code_mode
+        def tool(name,arguments):return unpack(rpc(endpoint,'tools/call',{'name':name,'arguments':arguments}))
+        categories=tool('cy_tools_search',{'view':'categories'})
+        (output/('categories-'+str(code_mode)+'.json')).write_text(json.dumps(categories,indent=2),encoding='utf-8')
+        assert 'documents' in json.dumps(categories) and 'ide' in json.dumps(categories)
+        assert categories['total_functions']>=len(json.loads((stage/'app/IDEAutomationMethods.json').read_text('utf-8'))['operations'])
+        functions=tool('cy_tools_search',{'category':'ide','query':'document'})
+        assert 'ide.open_document' in json.dumps(functions) and 'inputSchema' not in json.dumps(functions)
+        assert 'path' in json.dumps(tool('cy_tools_describe',{'name':'documents.read'}))
+        docs=tool('cy_tools_search',{'view':'documentation'})
+        (output/('documentation-'+str(code_mode)+'.json')).write_text(json.dumps(docs,indent=2),encoding='utf-8')
+        assert 'ai-guide' in json.dumps(docs) and 'cydoc' in json.dumps(docs)
+        ai=tool('cy_tools_search',{'view':'documentation','kind':'ai'})
+        assert 'ai-guide' in json.dumps(ai) and 'assistant-fr' not in json.dumps(ai)
+        guide=tool('cy_resources_read',{'uri':'cycodeide://documentation/ai-guide'})
+        assert 'CyCodeIDE' in json.dumps(guide)
+        for language in ('en','fr'):
+            manual=tool('cy_resources_grep',{'uri':'cycodeide://documentation/manual-text/'+language,'text':'CyCodeIDE','limit':1,'context_lines':1})
+            assert manual['matches'] and 'CyCodeIDE' in manual['matches'][0]['text']
+        matches=tool('cy_tools_call',{'name':'ide.commands','arguments':{'limit':100},'grep':{'text':'id','limit':1,'context_lines':1}})
+        uri=matches['resource']['uri'];seen=[]
+        while True:
+            seen.extend(matches['matches'])
+            if not matches.get('nextCursor'):break
+            matches=tool('cy_resources_grep',{'uri':uri,'text':'id','limit':1,'context_lines':1,'cursor':matches['nextCursor']})
+            assert len(seen)<150
+        assert len(seen)>2 and len({row['line'] for row in seen})==len(seen)
+        private=rpc(endpoint,'tools/call',{'name':'cy_resources_grep','arguments':{'uri':uri,'text':'id','limit':1}},editing=True)
+        assert private['result'].get('isError'), 'A retained result escaped its principal'
+        invalid=rpc(endpoint,'tools/call',{'name':'cy_tools_call','arguments':{'name':'documents.read','arguments':{'path':123}}})
+        assert invalid['result'].get('isError'), 'Argument validation was bypassed'
+        # Independent parallel requests share the gateway but not request IDs or private result ownership.
+        def read(index):
+            value,_=http(endpoint['mcpReadUrl'],{'jsonrpc':'2.0','id':1000+index,'method':'tools/call',
+                'params':{'name':'cy_tools_call','arguments':{'name':'documents.read','arguments':{'path':'sample.txt'}}}},session=sessions.get((endpoint['mcpReadUrl'],None)))
+            return unpack(value)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            revisions=[row['revision'] for row in executor.map(read,range(8))]
+        assert len(set(revisions))==1
+        if code_mode:
+            result=tool('cy_tools_execute',{'code':'const sentinel="PRIVATE_TRACE_SENTINEL_cyide080"; const a = await tools.call("documents.read", {path: "sample.txt"}); const b = await tools.call("ide.state", {}); return {revision: a.revision, open: b.documents.length};'})
+            assert result['calls']==2 and result['result']['open']>=1
+            result=tool('cy_tools_execute',{'code':'const rows = await Promise.all([tools.call("documents.read", {path:"sample.txt"}), tools.call("documents.read", {path:"sample.txt"})]); return rows.map(r => r.revision);'})
+            assert result['calls']==2 and len(set(result['result']))==1
+        checks['gatewayCategoriesDocumentationGrepParallel'+str(code_mode)]=True
     try:
         command([gui,'--sdk','--help']);command([cli,'--version'])
         catalogue=json.loads(command([cli,'--sdk','--workspace',project,'--data-dir',output/'headless','list-operations']))
@@ -176,6 +229,7 @@ def main():
         endpoint=free[3];assert endpoint['localAccessProfile']=='free' and not endpoint['requireToken'] and not endpoint['controlOperations']
         discovery(endpoint,False);checks['freePublicAdvertisementAndSdkProbes']=True
         unpack(invoke(endpoint,'ide_open_document',{'path':'sample.txt'}))
+        gateway_checks(endpoint,True)
         before=unpack(invoke(endpoint,'documents_read',{'path':'sample.txt'}))
         changed=unpack(invoke(endpoint,'documents_replace',{'path':'sample.txt','text':'// Free café 👋\nint answer = 2;\n','expectedRevision':before['revision']}))
         assert (project/'sample.txt').read_text('utf-8')==original
@@ -192,8 +246,10 @@ def main():
         cli_state=json.loads(command([cli,'--sdk','--connect',endpoint['mcpReadUrl'],'invoke','ide_state','--params','{}']))
         assert cli_state['activeDocument']=='sample.txt'
         messages=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'isolated-stdio','version':'1'}}},{'jsonrpc':'2.0','method':'notifications/initialized'},{'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}}]
-        output_lines=command([cli,'--sdk','--bridge-config',free[2],'mcp'],''.join(json.dumps(row)+'\n' for row in messages))
-        assert any(row.get('id')==2 and len(row['result']['tools'])==5 for row in (json.loads(line) for line in output_lines.splitlines() if line.strip()))
+        for enabled in (True,False):
+            flags=[] if enabled else ['--no-mcp-code-mode']
+            output_lines=command([cli,'--sdk','--bridge-config',free[2],*flags,'mcp'],''.join(json.dumps(row)+'\n' for row in messages))
+            assert any(row.get('id')==2 and len(row['result']['tools'])==(6 if enabled else 5) for row in (json.loads(line) for line in output_lines.splitlines() if line.strip()))
         checks['freeActualBusinessCallsValidationCliAndStdio']=True
         if args.hub and args.hub.is_file():
             home=output/'hub-profile';home.mkdir()
@@ -214,6 +270,18 @@ def main():
         free_state=finish(free,'free');assert not free_state['assistant']['errorCode'] and free_state['assistant']['messages']>=2
         assert any(model_calls), 'Chat did not receive the real business tool result'
         checks['chatStreamsAndRunsRealIdeTool']=True
+        fallback=launch('without-code-mode',{'localAccessProfile':'free','codeMode':False},chat=True)
+        unpack(invoke(fallback[3],'ide.open_document',{'path':'sample.txt'}))
+        gateway_checks(fallback[3],False);finish(fallback,'free')
+        disabled=launch('without-documentation',{'localAccessProfile':'free','documentation':False})
+        value=rpc(disabled[3],'tools/call',{'name':'cy_resources_read','arguments':{'uri':'cycodeide://documentation/ai-guide'}})
+        assert value['result'].get('isError');finish(disabled,'free')
+        custom=output/'custom-index.json';(output/'guide.md').write_text('Configured CyCodeIDE documentation.',encoding='utf-8')
+        custom.write_text(json.dumps({'format':'cycode-documentation-index/1','entries':[{'id':'custom-guide','title':'Configured guide','uri':'cycodeide://test/guide','format':'markdown','kind':'app','file':'guide.md'}]}),encoding='utf-8')
+        configured=launch('configured-documentation',{'localAccessProfile':'free','documentationIndex':str(custom)})
+        value=rpc(configured[3],'tools/call',{'name':'cy_resources_read','arguments':{'uri':'cycodeide://test/guide'}})
+        assert 'Configured CyCodeIDE documentation' in json.dumps(unpack(value));finish(configured,'free')
+        checks['documentationDisabledAndCustomIndex']=True
         for profile,required in (('local-controlled',False),('token-only',True),('protected',True)):
             window=launch(profile,{'localAccessProfile':profile});endpoint=window[3]
             discovery(endpoint,required)
@@ -223,6 +291,9 @@ def main():
             if profile=='token-only':
                 assert unpack(invoke(endpoint,'ide_open_document',{'path':'sample.txt'},token=token))['opened']
             else:denied(invoke(endpoint,'ide_open_document',{'path':'sample.txt'},token=token))
+            if profile in ('local-controlled','protected'):
+                value=rpc(endpoint,'tools/call',{'name':'cy_tools_execute','arguments':{'code':'try { await tools.call("ide.open_document", {path:"sample.txt"}); return {allowed:true}; } catch (error) { return {code:error.code}; }'}},token)
+                assert unpack(value)['result']['code']=='AccessDenied'
             if profile=='protected' and args.hub and args.hub.is_file():
                 config.write_text(json.dumps({'mcpServers':{'isolated-ide':{'url':endpoint['mcpReadUrl']}}}),encoding='utf-8')
                 inventory=json.loads(command([args.hub,'--workspace',project,'--config',config,'--no-port-scan','--list'],env=env,timeout=35))
@@ -242,7 +313,7 @@ def main():
         finish(window,'local-controlled')
         assert json.loads(settings.read_text('utf-8'))['automation']['cacheTtlMs']==321
         checks['legacyFlagsAndIndependentPreferencesPreserved']=True
-        (output/'results.json').write_text(json.dumps({'checks':checks,'sdkVersion':'0.7.5','sdkRevision':'35d2d4fd85982d3d0ba278594e85fa37f325b4f2'},indent=2)+'\n',encoding='utf-8')
+        (output/'results.json').write_text(json.dumps({'checks':checks,'sdkVersion':'0.8.0','sdkRevision':'721df76c33e49d7d7b05bb55dc388e2b2207184b'},indent=2)+'\n',encoding='utf-8')
         print(json.dumps(checks,indent=2))
     finally:
         for process in processes:

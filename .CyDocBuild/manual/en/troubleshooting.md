@@ -33,3 +33,8 @@ Zig/ZON syntax colouring does not install ZLS, a compiler or Zig semantic analys
 ## Report a useful issue {#report}
 
 Record the application version, project type, selected tool, exact error and short reproduction steps. Remove tokens, private descriptors and private source content before sharing a report.
+
+
+## Installation and updates {#updates}
+
+On failure, keep logs and check the recorded version and destination. A cancelled or failed check does not mean the application is up to date. Follow the [CyInstaller flow](doc:cyinstaller#updates) and preserve data before repair.

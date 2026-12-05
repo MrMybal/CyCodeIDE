@@ -27,11 +27,14 @@ def main():
     parser.add_argument('--fetch', action='store_true', help='Fetch pinned native and graphical build sources')
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--without-documentation', action='store_true', help='Explicit compile-only check; release builds require local help')
+    parser.add_argument('--without-code-mode', action='store_true', help='Build the five-tool gateway without embedded JavaScript')
+    parser.add_argument('--without-insight', action='store_true', help='Compile without tracing support')
     parser.add_argument('--without-updates', action='store_true', help='Disable release checks in this build; update-capable packages require the default')
     args = parser.parse_args()
     if args.plan:
         print(json.dumps({'core': str(args.core_root or 'pinned CyCode'), 'editor': str(args.editor_root or 'pinned Reader'),
             'buildDirectory': str(args.build_dir.resolve()),
+            'codeMode': not args.without_code_mode, 'insight': not args.without_insight,
             'documentation': not args.without_documentation, 'updates': not args.without_updates,
             'curlRoot': str(args.curl_root) if args.curl_root else 'local SDK prefix or system libcurl', 'builds': ['CyCodeIDE', 'cycode_cli', 'providers'],
             'executesApplication': False, 'nativeTests': False}, indent=2))
@@ -96,6 +99,7 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     generator = ['-G','Visual Studio 17 2022','-A','x64'] if sys.platform == 'win32' else ['-G','Ninja']
     commands = [[cmake,'-S',str(ROOT),'-B',str(build),*generator,
+        f'-DCYMCP_BUILD_CODE_MODE={"OFF" if args.without_code_mode else "ON"}',f'-DCYMCP_ENABLE_INSIGHT={"OFF" if args.without_insight else "ON"}',
         '-DBUILD_TESTING=OFF',f'-DCMAKE_BUILD_TYPE={args.configuration}',
         f'-DCYCODE_CORE_ROOT={core}',f'-DCYCODE_CYMCP_SOURCE={sdk}',f'-DCYCODE_EDITOR_ROOT={editor}',f'-DCYCODE_DEPS={args.deps.resolve()}',
         f'-DCYUI_DIR={args.cyui or ""}',f'-DCYCODE_IDE_ENABLE_UPDATES={"OFF" if args.without_updates else "ON"}',

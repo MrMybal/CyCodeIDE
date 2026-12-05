@@ -125,7 +125,7 @@ void Application::connectAssistant(bool restore) {
     try {
         if(!restore)assistant.historyId=cymcp::random_token(16);
         cymcp::ChatConnection connection;connection.provider_id=assistant.provider;connection.model=assistant.model;
-        connection.system_prompt="You assist the user of CyCodeIDE. Discover application tools before calling them. "
+        connection.system_prompt="You assist the user of CyCodeIDE. Discover categories and functions with cy_tools_search; load schemas with cy_tools_describe. Use cy_tools_call with grep and continue cy_resources_grep on the retained URI without repeating the command. Use cy_tools_execute when available to compose APIs and return only useful data. Documentation is indexed with view documentation and readable resources are explicit. "
             "Use the shared document/index/transaction services. Preview guarded edits and save only on explicit request. "
             "Never retry a mutation to recover an expired result. Report unavailable compiler context honestly.";
         for(const auto& detected:assistant.connections)if(detected.available() && detected.provider_id==assistant.provider){connection.provider=detected.config;break;}
@@ -138,15 +138,35 @@ void Application::connectAssistant(bool restore) {
         }
         connection.provider.settings["deferred_tools"]=assistant.deferredTools;
         connection.provider.tools=automation_->registry();
-        // Native-only CLI transports use this application's authenticated MCP endpoint.
-        if(assistant.provider=="claude-code" || assistant.provider=="claude") {
+        std::string transport;
+        for(const auto& entry:assistant.providers->describe())if(entry.at("id")==assistant.provider)transport=entry.value("transport",std::string{});
+        const bool acp=transport=="acp-v1-stdio";
+        const bool native=acp || transport=="cli-exec-json" || transport=="cli-stream-json" ||
+            transport=="cli-jsonl-v1" || transport=="agy-stream-json" || transport=="cli-agent-events-jsonl";
+        if(native) {
             connection.provider.tools.reset();
             const auto descriptor=automation_->descriptor();
             if(!descriptor.value("enabled",true))throw cymcp::Error("Unavailable","Enable local MCP to connect this native assistant");
             const bool editing=mcpWrite_ || mcpSettingsWrite_;
             Json server={{"type","http"},{"url",descriptor.at(editing?"mcpEditUrl":"mcpReadUrl")}};
             if(descriptor.value("requireToken",true))server["headers"]={{"Authorization","Bearer "+descriptor.at(editing?"editToken":"readToken").get<std::string>()}};
-            connection.provider.settings["mcp_servers"]={{"cycodeide",server}};
+            if(acp) {
+                Json headers=Json::array();
+                if(server.contains("headers"))for(const auto& [key,value]:server["headers"].items())headers.push_back({{"name",key},{"value",value}});
+                connection.provider.settings["mcp_servers"]=Json::array({{{"name","cycodeide"},{"type","http"},{"url",server.at("url")},{"headers",headers}}});
+            } else if(assistant.provider=="codex-exec") {
+                auto& process=connection.provider.process;
+                process.arguments.insert(process.arguments.end(),{"-c","mcp_servers.cycodeide.url="+server.at("url").dump()});
+                if(descriptor.value("requireToken",true)) {
+                    process.environment["CYCODE_IDE_MCP_TOKEN"]=descriptor.at(editing?"editToken":"readToken");
+                    process.arguments.insert(process.arguments.end(),{"-c","mcp_servers.cycodeide.bearer_token_env_var=\"CYCODE_IDE_MCP_TOKEN\""});
+                }
+            } else if(assistant.provider=="opencode-cli") {
+                auto remote=server;remote["type"]="remote";remote["enabled"]=true;
+                connection.provider.settings["native_settings"]["mcp"]["cycodeide"]=remote;
+            } else if(assistant.provider=="claude-code" || assistant.provider=="claude")
+                connection.provider.settings["mcp_servers"]={{"cycodeide",server}};
+            else throw cymcp::Error("Unsupported","This CLI requires its own native MCP configuration; select its ACP profile or Codex app-server for the integrated tools.");
         }
         connection.history_directory=assistant.history;connection.history_id=assistant.historyId;
         connection.restore=restore;connection.automatic_model=assistant.model.empty();

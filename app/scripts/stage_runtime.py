@@ -22,6 +22,9 @@ def stage(core, ide, destination, cli, host_executable, *, sdk_source=None, cyui
         copy(core / 'app' / name, Path('app') / name)
     copy(core/'app/scripts/migrate_legacy_jobs.py',Path('app/scripts/migrate_legacy_jobs.py'))
     copy(core/'app/cymcp-source.lock.json',Path('app/cymcp-source.lock.json'))
+    copy(ide/'app/assistant-documentation.json',Path('app/assistant-documentation.json'))
+    for name in ['AssistantMCP.md','AssistantMCP.fr.md']:
+        copy(ide/'Docs'/name,Path('app/Docs')/name)
     copy(core / 'app/THIRD_PARTY_NOTICES.md', Path('app/CORE_THIRD_PARTY_NOTICES.md'))
     host_notice = ide / 'app/THIRD_PARTY_NOTICES.md'
     copy(host_notice if host_notice.is_file() else core / 'app/THIRD_PARTY_NOTICES.md',
@@ -73,6 +76,8 @@ def stage(core, ide, destination, cli, host_executable, *, sdk_source=None, cyui
     if sdk_source:
         copy(sdk_source/'THIRD_PARTY_NOTICES.md',Path('app/licenses/CyMCPSDK-NOTICES.md'))
         copy(sdk_source/'third_party/curl/COPYING',Path('app/licenses/curl.txt'))
+        copy(sdk_source/'third_party/cyinsightlib/LICENSE',Path('app/licenses/CyInsightLib.txt'))
+        copy(ide/'app/licenses/QuickJS-NG.txt',Path('app/licenses/QuickJS-NG.txt'))
     if cyui_source:
         copy(cyui_source/'third_party/md4c/LICENSE.md',Path('app/licenses/md4c.txt'))
     copy(ide / 'icons/CyCode.png', Path('icons/CyCode.png'))

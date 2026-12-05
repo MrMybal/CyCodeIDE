@@ -40,3 +40,6 @@ __pycache__/
 
 # Generated CyDoc reader; authoring and pins remain in .CyDocBuild.
 /Documentation/
+
+# Locally authored release binaries and archives.
+/out/

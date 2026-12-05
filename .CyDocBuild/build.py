@@ -49,6 +49,14 @@ def build(core,build_dir=None,outputs=None):
         sidecar=WORK/'DocAI.md'
         if sidecar.is_file():
             with (site/'DocAI.md').open('a',encoding='utf-8') as out:out.write('\n\n'+sidecar.read_text('utf-8'))
+        # Bounded text resources for agents: keep the complete bilingual manual
+        # readable on demand without embedding reader JavaScript in tool results.
+        manifest=json.loads((site/'DocData/manifest.json').read_text('utf-8'))
+        for language in ('en','fr'):
+            pages=[page for page in manifest['pages'] if page['locale']==language]
+            text='\n\n'.join('# '+page['title']+'\nRoute: #/'+language+'/'+page['id']+'\n\n'+page['text'] for page in pages)+'\n'
+            if len(text.encode('utf-8'))>8*1024*1024:raise ValueError('Agent manual exceeds the configured text resource limit')
+            (site/('DocData/agent-manual-'+language+'.md')).write_text(text,encoding='utf-8')
         marker=site/'DocData/export-files.json';lock=json.loads((WORK/'cydoc.lock.json').read_text('utf-8'))
         marker.write_text(json.dumps({'format':2,'generator':'CyDoc','version':lock['version'],'revision':lock['revision'],'files':inventory(site)},indent=2)+'\n',encoding='utf-8')
         report=verify(site,core)

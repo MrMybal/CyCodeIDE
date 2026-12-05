@@ -1,8 +1,7 @@
 #include "cycode/Application.h"
+#include "cycode/ApplicationTrace.h"
 #include <cycode/Automation.h>
-#ifdef __linux__
 #include "cycode/HostCli.h"
-#endif
 #include "cycode/ImageFile.h"
 #include <SDL3/SDL_opengl.h>
 #include <algorithm>
@@ -40,16 +39,22 @@ int main(int argc, char **argv) {
     auto cliArguments=arguments(argc,argv);
     if(cliArguments.size()>1 && cliArguments[1]=="--sdk") {
 #ifdef __linux__
-        return cycode::runHostCli(cliArguments,std::filesystem::read_symlink("/proc/self/exe").parent_path());
+        const auto installation=std::filesystem::read_symlink("/proc/self/exe").parent_path();
 #else
-        cliArguments.erase(cliArguments.begin()+1);return cycode::automation::runCli(cliArguments);
+        wchar_t executable[32768];const auto length=GetModuleFileNameW(nullptr,executable,32768);
+        if(!length || length>=32768)return 1;
+        const auto installation=std::filesystem::path(std::wstring(executable,length)).parent_path();
 #endif
+        return cycode::runHostCli(cliArguments,installation);
     }
     SDL_Window *window = nullptr;
     SDL_GLContext glContext = nullptr;
     bool automated = false;
     std::filesystem::path installation;
     try {
+        cycode::ApplicationTrace trace;
+        CYMCP_INSIGHT_THREAD_NAME("CyCodeIDE/Main");
+        CYMCP_INSIGHT_SCOPE("CyCodeIDE/Run");
 #ifdef _WIN32
         // SDL's class icons also apply to independently detached platform windows.
         SDL_SetHint(SDL_HINT_WINDOWS_INTRESOURCE_ICON, "1");

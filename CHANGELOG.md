@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.7 — 2026-12-05
+
+- CyMCPSDK 0.8.0 with categorized discovery and schemas on demand.
+- Native retained-result grep, embedded Code Mode and lazy bilingual documentation enabled.
+- Shared application-owned CyInsight tracing, optional at build time and disabled at runtime by default.
+- MIT Windows/Linux application rebuilds; existing access profiles and native tools preserved.
+
+
 Application versions follow SemVer. The engine version remains independent.
 
 ## [0.2.6] - 2026-11-29

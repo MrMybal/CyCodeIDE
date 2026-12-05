@@ -22,9 +22,10 @@ def record_build(source,build):
     if changed:raise ValueError('CyInstaller implementation has local modifications; no reset or patch is allowed')
     cache=(build/'CMakeCache.txt').read_text('utf-8')
     if not re.search(r'^CYI_BUILD_TESTS:BOOL=OFF$',cache,re.M):raise ValueError('The engine must be built with tests OFF')
-    destination=build/'bin/Release'
+    windows='CMAKE_SYSTEM_NAME:INTERNAL=Windows' in cache or 'CMAKE_GENERATOR:INTERNAL=Visual Studio' in cache
+    destination=build/('bin/Release' if windows else 'bin')
     binaries={}
-    for name in ['cyinstall.exe','cyinstall-ui.exe']:
+    for name in (['cyinstall.exe','cyinstall-ui.exe'] if windows else ['cyinstall','cyinstall-ui']):
         file=destination/name
         if file.is_symlink() or not file.is_file():raise ValueError('Missing production engine; do not retry or relocate a blocked binary')
         binaries[name]=hashlib.sha256(file.read_bytes()).hexdigest()
@@ -53,7 +54,7 @@ def main():
     if not cmake:raise FileNotFoundError('CMake must be on PATH')
     build.mkdir(parents=True,exist_ok=True)
     with (build/'production-build.log').open('w',encoding='utf-8') as stream:
-        for command in [[cmake,'-S',str(source),'-B',str(build),'-DCYI_BUILD_TESTS=OFF','-DCYI_BUILD_UI=ON'],
+        for command in [[cmake,'-S',str(source),'-B',str(build),'-DCYI_BUILD_TESTS=OFF','-DCYI_BUILD_UI=ON','-DCYI_BUILD_STUDIO=OFF'],
                         [cmake,'--build',str(build),'--config','Release','--parallel','4','--target','cyinstall','cyinstall-ui']]:
             subprocess.run(command,check=True,stdout=stream,stderr=subprocess.STDOUT)
     print(record_build(source,build))

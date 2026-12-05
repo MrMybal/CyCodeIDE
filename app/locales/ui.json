@@ -1,4 +1,20 @@
 {
+  "Embedded Code Mode": {
+    "en": "Embedded Code Mode",
+    "fr": "Code Mode embarqué"
+  },
+  "Documentation on demand": {
+    "en": "Documentation on demand",
+    "fr": "Documentation à la demande"
+  },
+  "Documentation index (empty: bundled)": {
+    "en": "Documentation index (empty: bundled)",
+    "fr": "Index documentaire (vide : fourni)"
+  },
+  "Code Mode is not compiled in this build.": {
+    "en": "Code Mode is not compiled in this build.",
+    "fr": "Code Mode non compilé dans cette version."
+  },
   "Indexing files...": {
     "en": "Indexing files...",
     "fr": "Indexation des fichiers..."

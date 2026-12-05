@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>IDE version</sub><br><a href="VERSION.md"><strong>0.2.6</strong></a><br><strong>IN DEVELOPMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6"><strong>Download</strong></a><br><sub>Windows / Linux x64 · installer / portable</sub></p>
+      <p><sub>IDE version</sub><br><a href="VERSION.md"><strong>0.2.7</strong></a><br><strong>IN DEVELOPMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.7"><strong>Download</strong></a><br><sub>Windows / Linux x64 · installer / portable</sub></p>
     </td>
   </tr>
 </table>
@@ -22,11 +22,11 @@
 
 A native IDE for editing code, exploring projects and working with development tools.
 
-> **CyCodeIDE 0.2.6 · Windows / Linux x64 · 2026-11-29**
+> **CyCodeIDE 0.2.7 · Windows / Linux x64 · 2026-11-29**
 >
 > Connect an assistant by local MCP URL with Free, or keep your selected access profile.
 > Read the [version notes and limitations](VERSION.md).
-> [Download installer or portable ZIP](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6)
+> [Download installer or portable ZIP](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.7)
 > · [Version notes](VERSION.md).
 
 ## About CyCodeIDE
@@ -55,10 +55,11 @@ explains how to get started.
 - **Application updates:** CyInstaller handles installed and portable updates, relaunch and rollback. The portable stays independent after moving its folder. See the [migration guide](Docs/Updates.md).
 - **Integrated assistant:** streamed conversations, cancellation and saved history,
   with configurable access to the current project. Open **View → Assistant**.
+  Code Mode and documentation on demand are enabled in the MCP panel; discover tools and filter retained results before sending them to an assistant.
 - **CLI and MCP:** work with an external assistant or terminal on the current
   window’s live documents. Local MCP defaults to **Free**, connecting by URL alone;
   Local controlled, Token only and Protected remain available. See the
-  [assistant and automation guide](Docs/AssistantMCP.md). Also publishes local MCP discovery metadata for CyMCPHub (SDK 0.7.5).
+  [assistant and automation guide](Docs/AssistantMCP.md). Also publishes local MCP discovery metadata for CyMCPHub (SDK 0.8.0).
 - **English and French:** selectable interface language and a bilingual manual
   available offline with the application.
 
@@ -66,7 +67,7 @@ explains how to get started.
 
 ## Installation
 
-Download the [Windows or Linux x64 distributions](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6).
+Download the [Windows or Linux x64 distributions](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.7).
 
 - **Windows 10/11 x64:** offline `.exe` installer or complete `-portable.zip`.
 - **Linux x64 (Ubuntu 24.04):** `.run` installer, local `.deb` package or complete `-portable.zip`. The `.deb` needs administrator rights to install; no publisher APT repository is added.
@@ -93,7 +94,7 @@ Windows builds use the Visual Studio 2022 C++ x64 tools. Linux/macOS source buil
 require Ninja and platform OpenGL development libraries; their current validation
 status is recorded in the [version notes](VERSION.md).
 **Node.js 22+ and npm** generate the bundled manual.
-Development sources using SDK 0.7.5 also require **libcurl development files**
+Development sources using SDK 0.8.0 also require **libcurl development files**
 (`CURL::libcurl`). Use `--curl-root <libcurl-prefix>` or `CURL_ROOT` for a custom
 installation; Windows builds also recognize the local SDK’s prepared curl prefix.
 

@@ -1,5 +1,10 @@
 # Notes de version de CyCodeIDE
 
+## CyCodeIDE 0.2.7 · Windows / Linux x64 · 2026-12-05
+
+CyMCPSDK 0.8.0, Code Mode embarqué et documentation à la demande. Consultez les [notes de release](Docs/Releases/v0.2.7.fr.md) et les [téléchargements](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.7).
+
+
 ## CyCodeIDE 0.2.6 · Windows / Linux x64 · 2026-11-29
 
 Installations et portables CyInstaller, mode GitHub sans clé, découverte MCP SDK 0.7.5, coloration Zig/ZON et manuel CyDoc 0.2.0. Consultez les [notes de release](Docs/Releases/v0.2.6.fr.md), les [distributions](https://github.com/MrMybal/CyCodeIDE/releases/tag/v0.2.6) et le [guide de migration](Docs/Updates.fr.md).

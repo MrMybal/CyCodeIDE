@@ -488,3 +488,20 @@ app/legacy/UpdaterHost.cmake.txt and is not included by production configuration
 No native application, CLI, helper, updater or test binary is run locally while
 antivirus removals remain unexplained.
 No exclusions, quarantine restores or hidden application launches are used.
+
+
+## SDK 0.8.0 / IDE 0.2.7 — 2026-12-05
+
+Core b29fdd9436bf3a9b01022f20ee4a1cb8aee4b63d pins SDK 721df76c33e49d7d7b05bb55dc388e2b2207184b (0.8.0). Both MCP and dynamic chat use Core’s compact categorized gateway, shared policies and retained resources. GUI defaults enable Code Mode and the explicit lazy documentation index; no dependency implementation is copied. Reader 6fbc53527121dd2a9ef0a0ea1312060fc3a9ecce supplies the MIT editor API 1. Production compilation is independent of the opt-in isolated native acceptance script. See Docs/AssistantMCP.md for configuration and limits.
+
+Validation for this integration: MSVC Release and GCC Release builds with
+BUILD_TESTING=OFF; eight SDK suites across Code Mode ON/OFF using CTest -j4;
+14 inert installer/package checks; the opt-in production application suite on
+Windows and Linux (MCP advertisement/probe, categories/counts, schemas, retained
+paginated grep, principal isolation, parallel calls, simple/chained APIs, chat
+with a local HTTP fixture, all access profiles, configuration persistence and
+private static-name tracing). The offline manual validates 688 EN/FR pages,
+7,038 routes and all 680 legacy addresses. No desktop control, antivirus changes,
+remote model account or GitHub Actions was used. Android desktop acceptance and
+real account-backed assistant CLIs were not performed. CLI/MCP uses the actual
+native Engine; native SDK tests were built in separate opt-in directories.
